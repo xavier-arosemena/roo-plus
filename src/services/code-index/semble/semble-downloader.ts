@@ -40,7 +40,7 @@ export const SEMBLE_VERSION = "v0.5.2"
  */
 // Typed as `string` (not the literal `"v0.5.2"`) so the `=== "latest"` opt-in
 // check in shouldResolveLatest() remains valid.
-export const SEMBLE_VERSION_PATTERN: string = SEMBLE_VERSION
+const SEMBLE_VERSION_PATTERN: string = SEMBLE_VERSION
 
 /**
  * Env var that opts into resolving the latest GitHub release tag at install

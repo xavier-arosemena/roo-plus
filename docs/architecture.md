@@ -568,8 +568,8 @@ common contract.
 5. **Loop protection.** `ToolRepetitionDetector` stops degenerate repetition; the consecutive
    mistake limit bounds the failure path.
 
-**Edit tools are diff-first.** `ApplyDiffTool`, `SearchReplaceTool`, `SearchAndReplaceTool`,
-`ApplyPatchTool`, and `EditFileTool` funnel through the diff-strategy layer, with
+**Edit tools are diff-first.** `ApplyDiffTool`, `SearchReplaceTool`,
+`ApplyPatchTool`, `EditFileTool`, and `EditTool` funnel through the diff-strategy layer, with
 `DiffViewProvider` presenting the change in the editor. Among the file-edit tools there is no
 silent overwrite path that bypasses the diff machinery — but the guarantee is scoped to tools.
 An auto-approved `execute_command` can still write files through the shell (redirection,
