@@ -20,7 +20,7 @@ export interface TooManyToolsInfo {
 
 /**
  * Hook that calculates tool counts and provides localized warning messages.
- * Used by TooManyToolsWarning components in both chat and MCP settings views.
+ * Used by McpView and by the tool-count warning branch in ChatRow.
  *
  * @returns Tool count information and localized messages
  *
