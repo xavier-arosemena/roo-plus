@@ -127,10 +127,6 @@ import { WebviewLivenessProbe, isWebviewLivenessDebugEnabledFromEnv } from "./we
  * https://github.com/KumarVariable/vscode-extension-sidebar-html/blob/master/src/customSidebarViewProvider.ts
  */
 
-export type ClineProviderEvents = {
-	clineCreated: [cline: Task]
-}
-
 type GetStateOptions = {
 	includeTaskHistory?: boolean
 }
