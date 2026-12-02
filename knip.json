@@ -7,6 +7,12 @@
 	"playwright": false,
 	"playwright-ct": false,
 	"workspaces": {
+		".": {
+			"entry": [
+				"test-fixtures/frames/outcome-arm/snapshots/b2-slow-path/bench/bench.mjs",
+				"test-fixtures/frames/outcome-arm/snapshots/b3-confusing-module/demo.mjs"
+			]
+		},
 		"src": {
 			"entry": ["extension.ts", "extension/api.ts", "workers/countTokens.ts"],
 			"project": ["**/*.ts", "!**/__tests__/**"],

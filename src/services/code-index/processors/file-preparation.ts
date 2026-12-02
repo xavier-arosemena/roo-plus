@@ -28,13 +28,18 @@ export class FilePreparation {
 			}
 
 			const blocks = await dependencies.parser.parseFile(filePath, { content, fileHash: newHash })
-			const pointsToUpsert = await this.preparePoints(blocks)
+			const result = await this.preparePoints(blocks)
+
+			if (result.kind === "failure") {
+				return { path: filePath, status: "local_error", error: result.error, embeddingOutcome: "failure" }
+			}
 
 			return {
 				path: filePath,
 				status: "processed_for_batching",
 				newHash,
-				pointsToUpsert,
+				pointsToUpsert: result.points,
+				...(result.kind === "success" ? { embeddingOutcome: "success" as const } : {}),
 			}
 		} catch (error) {
 			return {
@@ -71,30 +76,39 @@ export class FilePreparation {
 		return { path: filePath, status: "skipped", reason }
 	}
 
-	private async preparePoints(blocks: CodeBlock[]): Promise<PointStruct[]> {
+	private async preparePoints(
+		blocks: CodeBlock[],
+	): Promise<{ kind: "none" | "success"; points: PointStruct[] } | { kind: "failure"; error: Error }> {
 		const dependencies = this.dependencies
 		if (!dependencies.embedder || blocks.length === 0) {
-			return []
+			return { kind: "none", points: [] }
 		}
 
 		const texts = blocks.map((block) => block.content)
-		const { embeddings } = await dependencies.embedder.createEmbeddings(texts)
+		try {
+			const { embeddings } = await dependencies.embedder.createEmbeddings(texts)
+			const points = blocks.map((block, index) => {
+				const normalizedAbsolutePath = generateNormalizedAbsolutePath(
+					block.file_path,
+					dependencies.workspacePath,
+				)
+				const stableName = `${normalizedAbsolutePath}:${block.start_line}`
+				const pointId = uuidv5(stableName, QDRANT_CODE_BLOCK_NAMESPACE)
 
-		return blocks.map((block, index) => {
-			const normalizedAbsolutePath = generateNormalizedAbsolutePath(block.file_path, dependencies.workspacePath)
-			const stableName = `${normalizedAbsolutePath}:${block.start_line}`
-			const pointId = uuidv5(stableName, QDRANT_CODE_BLOCK_NAMESPACE)
-
-			return {
-				id: pointId,
-				vector: embeddings[index],
-				payload: {
-					filePath: generateRelativeFilePath(normalizedAbsolutePath, dependencies.workspacePath),
-					codeChunk: block.content,
-					startLine: block.start_line,
-					endLine: block.end_line,
-				},
-			}
-		})
+				return {
+					id: pointId,
+					vector: embeddings[index],
+					payload: {
+						filePath: generateRelativeFilePath(normalizedAbsolutePath, dependencies.workspacePath),
+						codeChunk: block.content,
+						startLine: block.start_line,
+						endLine: block.end_line,
+					},
+				}
+			})
+			return { kind: "success", points }
+		} catch (error) {
+			return { kind: "failure", error: error as Error }
+		}
 	}
 }

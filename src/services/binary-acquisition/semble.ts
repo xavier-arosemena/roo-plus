@@ -1,12 +1,7 @@
 import * as vscode from "vscode"
 
 import { t } from "../../i18n"
-import {
-	SEMBLE_ARCHIVES,
-	SEMBLE_SHA256,
-	SEMBLE_VERSION,
-	isSembleSupportedPlatform,
-} from "../code-index/semble/semble-downloader"
+import { SEMBLE_ARCHIVES, SEMBLE_SHA256, SEMBLE_VERSION } from "../code-index/semble/semble-downloader"
 import { requestBinaryAcquisitionApproval, type BinaryAcquisitionInfo } from "./index"
 
 /**
@@ -39,13 +34,6 @@ export function buildSembleAcquisitionInfo(): BinaryAcquisitionInfo | undefined 
 		checksumSha256: SEMBLE_SHA256[platformKey],
 		approxSize: SEMBLE_APPROX_SIZE,
 	}
-}
-
-/**
- * Whether a Semble download is supported for the current platform.
- */
-export function isSembleAcquisitionSupported(): boolean {
-	return isSembleSupportedPlatform()
 }
 
 /**

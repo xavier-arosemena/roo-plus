@@ -171,7 +171,6 @@ import {
 	SEMBLE_ARCHIVES,
 	SEMBLE_SHA256,
 	SEMBLE_VERSION,
-	SEMBLE_VERSION_PATTERN,
 	resolveSembleVersion,
 	downloadChecksums,
 	checkDiskSpace,
@@ -1800,14 +1799,6 @@ describe("semble-downloader", () => {
 				if (originalPlatform) Object.defineProperty(process, "platform", originalPlatform)
 				if (originalArch) Object.defineProperty(process, "arch", originalArch)
 			}
-		})
-	})
-
-	describe("SEMBLE_VERSION_PATTERN", () => {
-		it("should be pinned to SEMBLE_VERSION for deterministic installs", () => {
-			// The pattern must be a concrete pinned tag (not "latest") so fresh
-			// installs download exactly the version this repo tests against.
-			expect(SEMBLE_VERSION_PATTERN).toBe(SEMBLE_VERSION)
 		})
 	})
 

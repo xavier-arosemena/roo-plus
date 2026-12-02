@@ -34,6 +34,16 @@ The extension follows the **iterate-then-stabilize, same-minor** release policy 
 - After changing `src/package.json`'s version, regenerate the announcement asset with `pnpm generate:announcements` and confirm `pnpm verify:announcement-version` passes (the verify script resolves any patch to its line base, for BOTH channels).
 - **No `release/*` branch participates in publishing.** `master` is the only branch that triggers a publish, so the retired `release/v3.88.0-prerelease` + `ovsx-prerelease-publish.yml` path must not be reintroduced (see [`docs/runbooks/branch-hygiene.md`](docs/runbooks/branch-hygiene.md)).
 
+## Knip (dead-code surface)
+
+`pnpm knip` gates the `static-analysis` job. Only `files` and `dependencies` are error-severity; `exports`, `types`, `enumMembers` and `duplicates` are `warn` and never fail it — read the failing section before "fixing" anything. Full policy, retained-surface table and local checklist: [`docs/runbooks/static-analysis.md`](docs/runbooks/static-analysis.md:1).
+
+- Never add `ignore` / `ignoreIssues` / `ignoreExports` to silence a finding. A script executed by path needs an `entry` under `workspaces["."]`, not an ignore.
+- Deleting the last consumer of a package flips that dependency to "unused" (error-severity). Keep the symbol, or remove the dependency in the same change.
+- Prove non-usage with import-scoped grep on the defining module; symbol-wide grep collides with tool names, prompt text and i18n keys (`read_file`, `nativeTools`, `getCurrentLanguage`).
+- `packages/vscode-shim/**` and `packages/build/**` mirror foreign API surfaces; their "unused" types are retained on purpose.
+- Run eslint without `--prune-suppressions` on a narrow file set — the flag rewrites `src/eslint-suppressions.json` wholesale.
+
 ## ESLint Suppressions
 
 `src/eslint-suppressions.json` tracks per-file counts of suppressed lint rules. Suppression counts must never increase. When touching a file, prefer reducing its count when the fix is local and low-risk; avoid broad unrelated cleanup.

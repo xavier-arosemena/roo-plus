@@ -59,8 +59,6 @@ export const codeIndexSettingsSchema = z.object({
 	codebaseIndexOpenRouterApiKey: z.string().optional(),
 })
 
-export type CodeIndexSettings = z.infer<typeof codeIndexSettingsSchema>
-
 /** Clear all indexed data for the current workspace (empty payload). */
 export const clearIndexDataMessageSchema = z.object({
 	type: z.literal("clearIndexData"),

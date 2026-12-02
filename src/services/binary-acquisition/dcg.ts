@@ -25,10 +25,6 @@ function getCurrentDcgArchiveInfo(
 	return DCG_ARCHIVES[`${platform}-${arch}`]
 }
 
-function isCurrentDcgPlatformSupported(): boolean {
-	return getCurrentDcgArchiveInfo() !== undefined
-}
-
 /**
  * Builds the acquisition attribution metadata for the DCG component on the
  * current platform, or `undefined` when this platform has no prebuilt DCG.
@@ -54,14 +50,6 @@ export function buildDcgAcquisitionInfo(): BinaryAcquisitionInfo | undefined {
 		checksumSha256: archive.sha256,
 		approxSize: DCG_APPROX_SIZE,
 	}
-}
-
-/**
- * Whether DCG is supported for the current platform (i.e. a bundled archive
- * exists for it).
- */
-export function isDcgAcquisitionSupported(): boolean {
-	return isCurrentDcgPlatformSupported()
 }
 
 /**
