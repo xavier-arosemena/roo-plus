@@ -23,13 +23,21 @@ overrides:
     "@types/react": "18.3.31"
     "@types/react-dom": "18.3.7"
     csstype: "3.2.3"
-    # zod — pinned so schema instances stay identical across the extension, the
-    # webview and packages/*. NOT fixed here: the open HIGH is zod <4.6.6, and
-    # every workspace resolves zod 3, so clearing it needs one repo-wide zod 4
-    # migration, not a per-package bump. See docs/runbooks/dependency-advisories.md.
-    zod: "3.25.76"
+    # zod — single resolved version across the extension, the webview and
+    # packages/* (CVE-2023-54404 / GHSA-mrhx-c7xc-m3w5, patched >=4.6.6).
+    zod: "^4.6.6"
 
     # ── HIGH severity fixes ──
+
+    # ws (HIGH: GHSA-37g9-w4hg-h9qr — memory-exhaustion DoS via unbounded
+    # automatic pong responses; patched >=8.23.0) — transitive via apps/cli>ink
+    # and packages/core>openai. Stay on the 8.x line.
+    ws: "^8.23.0"
+
+    # cross-spawn (CRITICAL: GHSA-ghv9-86vm-4v8m — command injection on Windows
+    # when spawning batch files; patched >=7.1.0) — transitive via
+    # @changesets/cli>spawndamnit.
+    cross-spawn: "^7.1.0"
 
     # minimatch — path-specific to keep major versions aligned
     "mocha>minimatch": "^5.1.8"

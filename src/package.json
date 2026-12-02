@@ -544,7 +544,7 @@
 		"web-tree-sitter": "^0.25.6",
 		"workerpool": "^10.0.3",
 		"yaml": "^2.8.0",
-		"zod": "3.25.76"
+		"zod": "^4.6.6"
 	},
 	"devDependencies": {
 		"@ai-sdk/openai-compatible": "2.0.56",
