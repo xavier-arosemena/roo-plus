@@ -98,9 +98,12 @@ describe(".roo/mcp.json pre-parse length gate (D7)", () => {
 	it("shows why the gate exists: the schema alone emits one issue per invalid server", () => {
 		const servers = Object.fromEntries(Array.from({ length: 2_000 }, (_, index) => [`server-${index}`, {}]))
 
-		const result = z.record(ServerConfigSchema).safeParse(servers)
+		const result = z.record(z.string(), ServerConfigSchema).safeParse(servers)
 
 		expect(result.success).toBe(false)
+		// Records still emit one issue per element in zod 4 (the early-abort
+		// applies to bounded arrays, not records), so the pre-parse gate remains
+		// the O(1) rejection path this test documents.
 		expect(result.error?.issues.length).toBeGreaterThanOrEqual(2_000)
 	})
 
