@@ -308,8 +308,8 @@ importers:
         specifier: ^7.0.3
         version: 7.0.5
       openai:
-        specifier: ^5.12.2
-        version: 5.23.2(ws@8.23.1)(zod@4.6.7)
+        specifier: ^7.68.0
+        version: 7.68.0(@aws-sdk/credential-provider-node@3.972.62)(@smithy/signature-v4@5.6.2)(google-auth-library@10.9.1)(undici@6.29.1)(ws@8.23.1)(zod@4.6.7)
       zod:
         specifier: ^4.6.6
         version: 4.6.7
@@ -518,8 +518,8 @@ importers:
         specifier: ^0.6.0
         version: 0.6.3
       openai:
-        specifier: ^5.12.2
-        version: 5.23.2(ws@8.23.1)(zod@4.6.7)
+        specifier: ^7.68.0
+        version: 7.68.0(@aws-sdk/credential-provider-node@3.972.62)(@smithy/signature-v4@5.6.2)(google-auth-library@10.9.1)(undici@6.29.1)(ws@8.23.1)(zod@4.6.7)
       os-name:
         specifier: ^6.0.0
         version: 6.1.0
@@ -6535,13 +6535,28 @@ packages:
     resolution: {integrity: sha512-cxN6aIDPz6rm8hbebcP7vrQNhvRcveZoJU72Y7vskh4oIm+BZwBECnx5nTmrlres1Qapvx27Qo1Auukpf8PKXw==}
     engines: {node: '>=18'}
 
-  openai@5.23.2:
-    resolution: {integrity: sha512-MQBzmTulj+MM5O8SKEk/gL8a7s5mktS9zUtAkU257WjvobGc9nKcBuVwjyEEcb9SI8a8Y2G/mzn3vm9n1Jlleg==}
-    hasBin: true
+  openai@7.68.0:
+    resolution: {integrity: sha512-39mz1phfi3O0VplxCnHXHnW7BE+yhcveF7RsLEn9s5zEXdhoknrxd56xErTNVj7NbBsuzPIM1YYCUY6zj+a8OQ==}
+    engines: {node: '>=22.0.0'}
     peerDependencies:
+      '@aws-sdk/credential-provider-node': '>=3.972.0 <4'
+      '@smithy/hash-node': '>=4.3.0 <5'
+      '@smithy/signature-v4': '>=5.4.0 <6'
+      google-auth-library: '>=9.15.1 <12'
+      undici: ^6.29.1
       ws: ^8.23.0
       zod: ^4.6.6
     peerDependenciesMeta:
+      '@aws-sdk/credential-provider-node':
+        optional: true
+      '@smithy/hash-node':
+        optional: true
+      '@smithy/signature-v4':
+        optional: true
+      google-auth-library:
+        optional: true
+      undici:
+        optional: true
       ws:
         optional: true
       zod:
@@ -14967,8 +14982,12 @@ snapshots:
       is-inside-container: 1.0.0
       is-wsl: 3.1.0
 
-  openai@5.23.2(ws@8.23.1)(zod@4.6.7):
+  openai@7.68.0(@aws-sdk/credential-provider-node@3.972.62)(@smithy/signature-v4@5.6.2)(google-auth-library@10.9.1)(undici@6.29.1)(ws@8.23.1)(zod@4.6.7):
     optionalDependencies:
+      '@aws-sdk/credential-provider-node': 3.972.62
+      '@smithy/signature-v4': 5.6.2
+      google-auth-library: 10.9.1
+      undici: 6.29.1
       ws: 8.23.1
       zod: 4.6.7
 
