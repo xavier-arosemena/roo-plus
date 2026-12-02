@@ -112,15 +112,19 @@ describe("pre-parse length gate (D7 — the mitigation the caps are not)", () =>
 		expect((thrown as Error).message).toContain(String(MAX_MODE_ALLOWED_MCP_SERVERS))
 	})
 
-	it("shows why the gate exists: the schema alone accumulates one issue per invalid mode", () => {
+	it("still rejects an oversized invalid payload, but zod 4 no longer amplifies issues per element", () => {
 		const modes = Array.from({ length: 2_000 }, () => ({}))
 		const result = customModesSettingsSchema.safeParse({ customModes: modes })
 
+		// Accept/reject behaviour is unchanged: the payload is invalid either way.
 		expect(result.success).toBe(false)
-		// 4 issues per invalid mode (slug, name, roleDefinition, groups) — 8 000
-		// objects with a path array each, for a payload the gate rejects with one
-		// error and zero issues.
-		expect(result.error?.issues.length).toBeGreaterThanOrEqual(8_000)
+		// zod 3 allocated one issue per element per field (≥8 000). zod 4 aborts
+		// early, so the same payload now yields a bounded handful of issues. The
+		// pre-parse gate is still kept as defence in depth and as the O(1)
+		// rejection path (it refuses the payload without reading elements), but
+		// the schema no longer amplifies.
+		expect(result.error?.issues.length).toBeGreaterThanOrEqual(1)
+		expect(result.error?.issues.length).toBeLessThanOrEqual(4)
 	})
 
 	it("lets the cap through and refuses cap + 1, so the gate is not stricter than the schema", () => {

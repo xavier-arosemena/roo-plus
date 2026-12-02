@@ -284,7 +284,7 @@ export const GLOBAL_SETTINGS_KEYS = globalSettingsSchema.keyof().options
 
 // `.passthrough()` retains unknown future settings fields so a settings update
 // from the webview never strips forward-compatible keys (S1-M3, updateSettings).
-export const rooCodeSettingsSchema = providerSettingsSchema.merge(globalSettingsSchema).passthrough()
+export const rooCodeSettingsSchema = providerSettingsSchema.extend(globalSettingsSchema.shape).passthrough()
 
 export type RooCodeSettings = GlobalSettings & ProviderSettings
 

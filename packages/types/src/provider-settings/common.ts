@@ -42,7 +42,7 @@ export type ProviderDefinition = {
 	apiProvider: ProviderIdentifier
 	settingsShape: z.ZodRawShape
 	modelIdKey?: string
-	schema: z.ZodDiscriminatedUnionOption<typeof API_PROVIDER_FIELD>
+	schema: z.ZodObject<z.ZodRawShape>
 	getModelId: ProviderModelIdAccessor
 }
 

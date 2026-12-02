@@ -92,6 +92,7 @@ export interface CloudOrganizationMembership {
 export const organizationAllowListSchema = z.object({
 	allowAll: z.boolean(),
 	providers: z.record(
+		z.string(),
 		z.object({
 			allowAll: z.boolean(),
 			models: z.array(z.string()).optional(),
@@ -118,14 +119,12 @@ export const organizationDefaultSettingsSchema = globalSettingsSchema
 		disabledTools: true,
 	})
 	// Add stronger validations for some fields.
-	.merge(
-		z.object({
-			maxOpenTabsContext: z.number().int().nonnegative().optional(),
-			maxWorkspaceFiles: z.number().int().nonnegative().optional(),
-			terminalCommandDelay: z.number().int().nonnegative().optional(),
-			terminalShellIntegrationTimeout: z.number().int().nonnegative().optional(),
-		}),
-	)
+	.extend({
+		maxOpenTabsContext: z.number().int().nonnegative().optional(),
+		maxWorkspaceFiles: z.number().int().nonnegative().optional(),
+		terminalCommandDelay: z.number().int().nonnegative().optional(),
+		terminalShellIntegrationTimeout: z.number().int().nonnegative().optional(),
+	})
 
 export type OrganizationDefaultSettings = z.infer<typeof organizationDefaultSettingsSchema>
 
@@ -399,7 +398,7 @@ export const INSTANCE_TTL_SECONDS = 60
 
 const extensionTaskSchema = z.object({
 	taskId: z.string(),
-	taskStatus: z.nativeEnum(TaskStatus),
+	taskStatus: z.enum(TaskStatus),
 	taskAsk: clineMessageSchema.optional(),
 	queuedMessages: z.array(queuedMessageSchema).optional(),
 	parentTaskId: z.string().optional(),

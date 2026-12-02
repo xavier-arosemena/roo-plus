@@ -6,7 +6,6 @@
  */
 
 import { z } from "zod"
-import { zodToJsonSchema } from "zod-to-json-schema"
 
 import { toolGroups, deprecatedToolGroups } from "./tool.js"
 import { groupOptionsSchema, modeConfigSchema } from "./mode.js"
@@ -47,9 +46,12 @@ const roomodesZodSchema = z
  * Includes metadata fields ($id, title, description).
  */
 export function generateRoomodesJsonSchema(): Record<string, unknown> {
-	const jsonSchema = zodToJsonSchema(roomodesZodSchema, {
-		$refStrategy: "none",
-		target: "jsonSchema7",
+	// Native zod 4 generation (zod-to-json-schema is unmaintained and only
+	// supports zod 3 schemas). draft-07 keeps AJV's default meta-schema and the
+	// checked-in schema shape; `io: "output"` emits the parsed shape.
+	const jsonSchema = z.toJSONSchema(roomodesZodSchema, {
+		target: "draft-07",
+		io: "output",
 	}) as Record<string, unknown>
 
 	jsonSchema["$id"] = "https://github.com/RooCodeInc/Roo-Code/blob/main/schemas/roomodes.json"
