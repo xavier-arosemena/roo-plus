@@ -4,7 +4,7 @@
 
 ## 1. Severity model
 
-knip's exit code is driven by **severity**, not by how many findings it prints. The rules live in [`knip.json`](../../knip.json:63):
+knip's exit code is driven by **severity**, not by how many findings it prints. The rules live in [`knip.json`](../../knip.json:69):
 
 | Issue type                                 | Severity                    | Fails `static-analysis`? |
 | ------------------------------------------ | --------------------------- | ------------------------ |
