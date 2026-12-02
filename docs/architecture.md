@@ -1050,12 +1050,12 @@ Snapshot: `master` @ `a86996d`, 2026-10-22. Re-derive before citing.
 | Outbound CI allowlist size (`EXTENSION_MESSAGE_BASELINE`) | 81    | `scripts/message-schema-analysis.mjs`            |
 | Allowlist types missing from a registry (must be 0)       | 0     | derived                                          |
 | Registered types missing from an allowlist (must be 0)    | 0     | derived                                          |
-| Tool implementations (`*Tool.ts`)                         | 23    | `src/core/tools/`                                |
+| Tool implementations (`*Tool.ts`)                         | 22    | `src/core/tools/`                                |
 | Webview handler domain modules                            | 15    | `src/core/webview/handlers/`                     |
 | Host locales                                              | 18    | `src/i18n/locales/`                              |
 | Provider arms in `buildApiHandler`                        | 34    | `src/api/index.ts`                               |
 | `Task.ts` lines                                           | 4831  | `src/core/task/Task.ts`                          |
-| `ClineProvider.ts` lines                                  | 3395  | `src/core/webview/ClineProvider.ts`              |
+| `ClineProvider.ts` lines                                  | 3391  | `src/core/webview/ClineProvider.ts`              |
 | `TaskOrchestrator.ts` lines                               | 1484  | `src/core/services/TaskOrchestrator.ts`          |
 
 <!-- architecture-facts:end -->

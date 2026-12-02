@@ -12,6 +12,7 @@ The 3.89 pre-release line, promoted to stable. This launch ships the destructive
 
 ### 📣 What's New
 
+- 🔁 Codebase indexing recovers cleanly after an error — the file watcher is disposed before recovery rebuilds services, so a failed batch no longer keeps running against a stale watcher (#2329)
 - 🩺 Codebase indexing stops thrashing on a broken embedder — after three consecutive failed embedding batches the file watcher trips a circuit breaker, stops accepting file events and reports the failure instead of retrying indefinitely (#2329)
 - 🛡️ Command and skill frontmatter hardened — a crafted `SKILL.md` or slash-command header can no longer execute code; every frontmatter read now goes through one safe boundary that the test suite enforces for the whole source tree (#2456, #2420)
 - 🖥️ Terminal-escape injection closed in the CLI — ask prompts escape untrusted text instead of printing it raw (#2473)
