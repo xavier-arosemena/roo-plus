@@ -19,20 +19,36 @@ advisories that have no patched release.
 | Before this pass | 63    | 5        | 15    | 33       | 10  | exit 1                    |
 | After this pass  | 33    | **0**    | **1** | 26       | 6   | exit 1 (one high remains) |
 
-The single remaining high is `zod` (see below). Everything else this pass touched is green.
+## State on 2026-12-02 — zod migration landed
+
+| Snapshot              | Total | Critical | High  | Moderate | Low | Gate       |
+| --------------------- | ----- | -------- | ----- | -------- | --- | ---------- |
+| After the zod v4 pass | 8     | **0**    | **0** | 6        | 2   | **exit 0** |
+
+`pnpm audit --audit-level=high` now exits 0. The zod HIGH is closed by migrating
+to zod 4 (dated entry below). Two further advisories that the moving advisory
+database surfaced once the zod gate turned green (`ws`, `cross-spawn`) were
+patched in the same change. Residual moderate/low findings are dev-only tooling
+paths and do not gate the job.
 
 ## What was fixed
 
 Direct dependency bumps (declared in the workspace `package.json`):
 
-| Package                     | From      | To        | Advisory                                        | Where                   |
-| --------------------------- | --------- | --------- | ----------------------------------------------- | ----------------------- |
-| `simple-git`                | `^3.27.0` | `^4.0.1`  | CRITICAL + HIGH (`>=3.15.0 <4.0.1`, `<=3.36.0`) | `src`                   |
-| `@modelcontextprotocol/sdk` | `1.29.0`  | `1.32.0`  | HIGH x4 (`<1.32.0`)                             | `src`                   |
-| `shell-quote`               | `^1.8.2`  | `^1.11.0` | CRITICAL (`>=1.8.4 <1.11.0`)                    | `src`, `webview-ui`     |
-| `undici`                    | `^6.28.0` | `^6.29.1` | HIGH x3 (`<6.29.1`)                             | `src`                   |
-| `dompurify`                 | `^3.4.13` | `^3.4.17` | CRITICAL + HIGH (`<=3.4.16`)                    | `webview-ui`            |
-| `vite`                      | `8.1.0`   | `8.1.6`   | HIGH (`>=8.0.0 <=8.1.5`)                        | `webview-ui` + override |
+| Package                     | From      | To        | Advisory                                        | Where                         |
+| --------------------------- | --------- | --------- | ----------------------------------------------- | ----------------------------- |
+| `simple-git`                | `^3.27.0` | `^4.0.1`  | CRITICAL + HIGH (`>=3.15.0 <4.0.1`, `<=3.36.0`) | `src`                         |
+| `@modelcontextprotocol/sdk` | `1.29.0`  | `1.32.0`  | HIGH x4 (`<1.32.0`)                             | `src`                         |
+| `shell-quote`               | `^1.8.2`  | `^1.11.0` | CRITICAL (`>=1.8.4 <1.11.0`)                    | `src`, `webview-ui`           |
+| `undici`                    | `^6.28.0` | `^6.29.1` | HIGH x3 (`<6.29.1`)                             | `src`                         |
+| `dompurify`                 | `^3.4.13` | `^3.4.17` | CRITICAL + HIGH (`<=3.4.16`)                    | `webview-ui`                  |
+| `vite`                      | `8.1.0`   | `8.1.6`   | HIGH (`>=8.0.0 <=8.1.5`)                        | `webview-ui` + override       |
+| `zod`                       | `3.25.76` | `^4.6.6`  | CVE-2023-54404 / GHSA-mrhx-c7xc-m3w5 (`<4.6.6`) | all five manifests + override |
+| `ws`                        | `8.21.x`  | `^8.23.0` | HIGH GHSA-37g9-w4hg-h9qr (`<8.23.0`)            | override (`ink`, `openai`)    |
+| `cross-spawn`               | `7.0.6`   | `^7.1.0`  | CRITICAL GHSA-ghv9-86vm-4v8m (`<7.1.0`)         | override (`changesets`)       |
+
+`@lmstudio/sdk` was **removed** (it depends on zod 3 and has no zod-4 release);
+LM Studio model discovery now uses the REST API — see the dated zod entry below.
 
 Transitive pins ([`pnpm-workspace.yaml`](../../pnpm-workspace.yaml:1) `overrides`):
 
@@ -71,24 +87,51 @@ Always confirm the **resolved** version, not the declared one:
 grep -nE "^  (shell-quote|undici|body-parser|simple-git|zod)@" pnpm-lock.yaml
 ```
 
-## Deliberately still open: `zod` (HIGH, needs a migration not a bump)
+## Migrated: `zod` 4 (2026-12-02) — CVE-2023-54404 closed
 
-- Advisories: `zod <4.6.6` → patched `>=4.6.6`. That is a **major** upgrade from the pinned
-  `3.25.76`.
-- `zod` is pinned once and resolved by `packages/types`, `packages/core`, `packages/build`, `src`
-  and `webview-ui`. Schema instances cross package boundaries, so mixing zod 3 and zod 4 inside the
-  monorepo risks duplicate type identities — this needs one coordinated migration, not a
-  per-package bump.
-- A scoped `"@roo-code/build>zod": "^4.6.6"` override was tried and **reverted**: it resolves, but
-  the audit finding simply moves to the next workspace (`packages__core>zod`), so it buys nothing
-  and ships an unverified major in a build tool. Do not re-add it as a "partial fix".
-- Plan: migrate `packages/types` schemas first (they are the shared vocabulary), then `core`, `src`
-  and `webview-ui`, and only then remove the `zod: "3.25.76"` override. Track it as its own change;
-  `pnpm audit --audit-level=high` stays red until it lands.
+The HIGH (`zod <4.6.6`, patched `>=4.6.6`) was a **major** migration from the
+previously pinned `3.25.76`, not a bump. All five manifests (`src`,
+`packages/types`, `packages/core`, `packages/build`, `webview-ui`) and the
+`pnpm-workspace.yaml` override now declare `^4.6.6`; exactly one version
+resolves (**4.6.7**, confirmed with `pnpm why zod`). There is still no
+`auditConfig` / `ignoreCves` entry and no lowered `--audit-level`.
 
-**Until then, `audit-dependencies` is legitimately red on `master`.** Do not "fix" that by
-lowering `--audit-level`, adding `pnpm.auditConfig.ignoreCves`, or otherwise suppressing: the
-remaining finding is real and known.
+Revision history worth keeping: a scoped `"@roo-code/build>zod"` override was
+tried and reverted earlier because it only moved the finding to the next
+workspace. The fix was the coordinated migration below.
+
+Breaking changes handled explicitly:
+
+- `z.record(value)` → `z.record(z.string(), value)` (the key schema is required).
+- `.merge()` → `.extend(shape)`.
+- `z.nativeEnum()` → `z.enum()`.
+- `ZodError.errors` → `.issues`; `z.ZodTypeDef` is gone → `ZodType<Output, Input>`.
+- Enum-keyed `z.record` is exhaustive in v4 → `ToolUsage` uses `z.partialRecord`
+  so a lazily populated running total still parses and stays `Partial<Record<…>>`.
+- v4's discriminated union requires a non-optional discriminator → profile
+  export/save keep the lenient schema for provider-less profiles (fresh default,
+  downgraded legacy `roo`) instead of failing.
+- `schemas/roomodes.json` is generated with native `z.toJSONSchema()` (draft-07);
+  the unmaintained `zod-to-json-schema` dependency was dropped. The regenerated
+  schema is semantically identical (only `additionalItems: false` is added to
+  the already-bounded two-tuple).
+
+Deprecated-but-retained and deliberately unchanged (verified): `.strict()`,
+`.passthrough()`, `z.preprocess`, `z.string().url("msg")`, and
+`ZodError.format()` (legacy shape).
+
+Known, accepted deltas: zod 4's default validation messages differ (e.g.
+`Required` → `Invalid input: expected string, received undefined`); the one spec
+that pinned the old wording was updated. zod 4 aborts early on over-length
+**arrays**, so the array-cap characterization test no longer pins a per-element
+issue count, while records still emit one issue per element; both pre-parse gates
+(`assertRoomodesBounded`, `assertMcpSettingsBounded`) are retained as defence in
+depth.
+
+`@lmstudio/sdk` (zod 3 only, no zod-4 release) was **removed**. LM Studio model
+discovery now uses `GET /api/v0/models` (falling back to `/v1/models`) over
+axios, keyed by the API `id`; `forceFullModelDetailsLoad` refreshes metadata
+rather than driving a websocket load.
 
 ## Advisories with no patched release — the decision rule
 
