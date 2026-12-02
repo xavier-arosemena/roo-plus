@@ -389,11 +389,13 @@ export class ProviderSettingsManager {
 					.config as ProviderSettingsWithId
 
 				// For active providers, filter out settings from other providers.
-				// For retired providers, preserve full profile fields (including legacy
-				// provider-specific keys) to avoid data loss — passthrough() keeps
-				// unknown keys that strict parse() would strip.
+				// For retired providers — and profiles with no provider (e.g. after
+				// downgrading the legacy "roo" provider) — preserve the full profile
+				// fields via passthrough(): zod 4's discriminated union requires a
+				// non-optional discriminator, so a provider-less profile cannot match
+				// any branch.
 				const filteredConfig =
-					typeof normalizedConfig.apiProvider === "string" && isRetiredProvider(normalizedConfig.apiProvider)
+					typeof normalizedConfig.apiProvider !== "string" || isRetiredProvider(normalizedConfig.apiProvider)
 						? providerSettingsWithIdSchema.passthrough().parse(normalizedConfig)
 						: discriminatedProviderSettingsWithIdSchema.parse(normalizedConfig)
 				providerProfiles.apiConfigs[name] = { ...filteredConfig, id }
@@ -544,18 +546,22 @@ export class ProviderSettingsManager {
 				for (const name in configs) {
 					const apiProvider = configs[name].apiProvider
 
-					if (typeof apiProvider === "string" && isRetiredProvider(apiProvider)) {
+					// A profile with no provider selected yet (e.g. the fresh
+					// `default` profile) has no discriminator to match. Zod 3's
+					// discriminated union tolerated that; zod 4 requires a
+					// non-optional discriminator, so leave such a profile exactly
+					// as stored rather than failing the whole export.
+					if (typeof apiProvider !== "string") {
+						continue
+					}
+
+					if (isRetiredProvider(apiProvider)) {
 						// Preserve retired-provider profiles as-is to prevent dropping legacy fields.
 						continue
 					}
 
 					// Avoid leaking properties from other active providers.
 					configs[name] = discriminatedProviderSettingsWithIdSchema.parse(configs[name])
-
-					// If it has no apiProvider, skip filtering
-					if (!configs[name].apiProvider) {
-						continue
-					}
 
 					// Try to build an API handler to get model information
 					try {
