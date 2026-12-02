@@ -237,8 +237,8 @@ export const providerSettingsSchemaDiscriminated = z.discriminatedUnion(API_PROV
 
 type ProviderSettingsShape = UnionToIntersection<(typeof providerDefinitionList)[number][typeof SETTINGS_SHAPE_FIELD]>
 
-const providerSettingsObjectSchema = providerDefinitionList.reduce<z.AnyZodObject>(
-	(schema, definition) => schema.merge(z.object(definition[SETTINGS_SHAPE_FIELD])),
+const providerSettingsObjectSchema = providerDefinitionList.reduce<z.ZodObject<z.ZodRawShape>>(
+	(schema, definition) => schema.extend(definition[SETTINGS_SHAPE_FIELD]),
 	z.object({}),
 )
 
@@ -339,9 +339,7 @@ export const ANTHROPIC_STYLE_PROVIDERS: ProviderName[] = [
 	providerIdentifiers.minimax,
 ]
 
-const ANTHROPIC_MODEL_GATEWAY_PROVIDERS: ProviderName[] = [
-	providerIdentifiers.vercelAiGateway,
-]
+const ANTHROPIC_MODEL_GATEWAY_PROVIDERS: ProviderName[] = [providerIdentifiers.vercelAiGateway]
 
 const ANTHROPIC_MODEL_ID_PREFIX = "anthropic/"
 const CLAUDE_MODEL_ID_FRAGMENT = "claude"

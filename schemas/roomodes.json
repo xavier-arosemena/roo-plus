@@ -1,4 +1,5 @@
 {
+	"$schema": "http://json-schema.org/draft-07/schema#",
 	"type": "object",
 	"properties": {
 		"customModes": {
@@ -33,11 +34,11 @@
 						"enum": ["global", "project"]
 					},
 					"allowedMcpServers": {
+						"maxItems": 256,
 						"type": "array",
 						"items": {
 							"type": "string"
 						},
-						"maxItems": 256,
 						"description": "Optional list of MCP server names to include. When omitted, all servers are available. When set, only the listed servers are injected."
 					},
 					"groups": {
@@ -50,8 +51,6 @@
 								},
 								{
 									"type": "array",
-									"minItems": 2,
-									"maxItems": 2,
 									"items": [
 										{
 											"type": "string",
@@ -69,7 +68,10 @@
 											},
 											"additionalProperties": false
 										}
-									]
+									],
+									"additionalItems": false,
+									"minItems": 2,
+									"maxItems": 2
 								}
 							]
 						}
@@ -98,7 +100,6 @@
 	},
 	"required": ["customModes"],
 	"additionalProperties": false,
-	"$schema": "http://json-schema.org/draft-07/schema#",
 	"$id": "https://github.com/RooCodeInc/Roo-Code/blob/main/schemas/roomodes.json",
 	"title": "Roo Code Custom Modes",
 	"description": "Schema for .roomodes configuration files used by Roo Code to define custom modes."
