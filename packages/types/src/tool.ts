@@ -57,7 +57,14 @@ export type ToolName = z.infer<typeof toolNamesSchema>
  * ToolUsage
  */
 
-export const toolUsageSchema = z.record(
+// `z.partialRecord` preserves the zod 3 behaviour of `z.record(z.enum(...), …)`:
+// the map is keyed by known tool names but every key is OPTIONAL. zod 4 makes
+// `z.record` with an enum key exhaustive (all keys required, both at parse time
+// and in the inferred type), which would reject the lazily populated running
+// totals (`{}` → one key per used tool) and change `ToolUsage` to a strict
+// Record. Tool usage is never parsed from untrusted input, so optionality is the
+// intended contract.
+export const toolUsageSchema = z.partialRecord(
 	toolNamesSchema,
 	z.object({
 		attempts: z.number(),
