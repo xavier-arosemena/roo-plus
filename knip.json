@@ -58,10 +58,6 @@
 			"project": ["src/**/*.ts"],
 			"ignoreDependencies": ["@types/vscode"]
 		},
-		"packages/telemetry": {
-			"project": ["src/**/*.ts"],
-			"ignoreDependencies": ["@types/vscode"]
-		},
 		"packages/{build,ipc,types}": {
 			"project": ["src/**/*.ts"]
 		}
