@@ -23,13 +23,13 @@ export const Announcements: Record<string, ReleaseAnnouncement> = {
 	"3.89.0": {
 		version: "3.89.0",
 		highlights: [
+			"🩺 Codebase indexing stops thrashing on a broken embedder — after three consecutive failed embedding batches the file watcher trips a circuit breaker, stops accepting file events and reports the failure instead of retrying indefinitely (#2329)",
 			"🛡️ Command and skill frontmatter hardened — a crafted `SKILL.md` or slash-command header can no longer execute code; every frontmatter read now goes through one safe boundary that the test suite enforces for the whole source tree (#2456, #2420)",
 			"🖥️ Terminal-escape injection closed in the CLI — ask prompts escape untrusted text instead of printing it raw (#2473)",
 			"🤖 More models, fewer surprises — six vscode-lm Copilot entries, nanogpt keeps its optional tool parameters, and images with unsupported MIME types are rejected instead of sent to the model (#2032, #1590, #1961)",
 			"🔗 Skills can be symlinked, and the MCP catalogue adds AnySearch, Tradehand, Mailtea and Keenable (#1843)",
-			"📉 Fewer open advisories — 34 of the 48 open Dependabot alerts closed by in-range updates, and the only high that remains (zod) is documented rather than suppressed",
 		],
-		contentHash: "4fdad8e8d9964922",
+		contentHash: "eabfbbeb43b14d0e",
 	},
 }
 
