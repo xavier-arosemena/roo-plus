@@ -24,7 +24,7 @@
 		"esbuild": "^0.28.1",
 		"execa": "^10.0.1",
 		"ignore": "^7.0.3",
-		"openai": "^7.68.0",
+		"openai": "^6.49.0",
 		"zod": "^4.6.6"
 	},
 	"devDependencies": {
