@@ -133,13 +133,27 @@ discovery now uses `GET /api/v0/models` (falling back to `/v1/models`) over
 axios, keyed by the API `id`; `forceFullModelDetailsLoad` refreshes metadata
 rather than driving a websocket load.
 
-**Known follow-up (reported, not silenced):** `pnpm knip` regresses under zod 4.
-`knip@5.60.2` depends on `zod ^3.22.4` and calls `z.function().args(...)`, removed
-in v4, so it throws at startup under the repo-wide override. `knip@6.50.0` runs,
-but it renames issue types (the current `rules.classMembers` is rejected) and
-surfaces new error-severity findings (unlisted `vscode`, `attrib`/`robocopy`
-binaries). Fixing that is a separate knip-config migration; it is deliberately
-not folded into this change rather than papering over the findings with ignores.
+**`openai`:** 5.23.2 declared `zod ^3.23.8` as an optional peer. It is now
+`openai@6.49.0`, whose peer is `^3.25 || ^4.0`. 6.49.0 (not 7.x) is deliberate:
+openai 7 requires Node `>=22`, but `engines.vscode` is `^1.100.0` and VS Code
+1.100's extension host is Node 20 (Node 22 lands in 1.101). 6.49.0 satisfies the
+zod peer without raising the Node floor. If the project later requires VS Code
+`>=1.101`, openai 7.x can be adopted.
+
+**LM Studio model keys:** discovery keys by the API `id`, not the removed SDK's
+filesystem `path`/`modelKey`. `LmStudioHandler.getModel()` resolves a persisted
+`lmStudioModelId` case-insensitively and logs a warning (instead of silently
+degrading to default model info) when it still cannot match, so a stale
+path-based selection is observable in the log.
+
+**`knip`:** `knip@5.60.2` depends on `zod ^3.22.4` and calls
+`z.function().args(...)`, removed in v4, so it crashed under the repo-wide
+override. It is now `knip@6.50.0` (which has no zod dependency) with the minimal
+config migration: the obsolete `rules.classMembers` key removed, `vscode` added
+to the webview `ignoreDependencies` (host-provided module), `attrib`/`robocopy`
+to `ignoreBinaries` (OS utilities), and the pre-existing `vitest/globals`
+`ignoreUnresolved` moved to the root where knip 6 evaluates tsconfig `types`.
+`pnpm knip` now exits 0; only warn-level `exports`/`types` findings remain.
 
 ## Advisories with no patched release — the decision rule
 

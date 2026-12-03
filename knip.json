@@ -1,9 +1,10 @@
 {
 	"$schema": "https://unpkg.com/knip@5/schema.json",
 	"ignore": ["**/__tests__/**", "apps/vscode-e2e/**", "scripts/**", "apps/cli/scripts/**"],
-	"ignoreBinaries": ["build", "gpg"],
+	"ignoreBinaries": ["build", "gpg", "attrib", "robocopy"],
 	"ignoreDependencies": ["lint-staged"],
 	"ignoreExportsUsedInFile": true,
+	"ignoreUnresolved": ["vitest/globals"],
 	"playwright": false,
 	"playwright-ct": false,
 	"workspaces": {
@@ -37,15 +38,13 @@
 				"source-map",
 				"tailwindcss",
 				"tailwindcss-animate",
-				"monocart-reporter"
+				"monocart-reporter",
+				"vscode"
 			]
 		},
 		"apps/cli": {
 			"project": ["src/**/*.ts", "src/**/*.tsx"],
 			"ignoreDependencies": ["@vscode/ripgrep"]
-		},
-		"packages/config-typescript": {
-			"ignoreUnresolved": ["vitest/globals"]
 		},
 		"packages/core": {
 			"project": ["src/**/*.ts"],
@@ -63,7 +62,6 @@
 		}
 	},
 	"rules": {
-		"classMembers": "off",
 		"duplicates": "warn",
 		"enumMembers": "warn",
 		"exports": "warn",

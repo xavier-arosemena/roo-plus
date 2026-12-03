@@ -191,16 +191,33 @@ export class LmStudioHandler extends BaseProvider implements SingleCompletionHan
 			provider: providerIdentifiers.lmstudio,
 			baseUrl: this.options.lmStudioBaseUrl,
 		})
-		if (models && this.options.lmStudioModelId && models[this.options.lmStudioModelId]) {
-			return {
-				id: this.options.lmStudioModelId,
-				info: models[this.options.lmStudioModelId],
+		const requested = this.options.lmStudioModelId
+
+		if (models && requested) {
+			const direct = models[requested]
+			if (direct) {
+				return { id: requested, info: direct }
 			}
-		} else {
-			return {
-				id: this.options.lmStudioModelId || "",
-				info: openAiModelInfoSaneDefaults,
+
+			// Discovery now keys models by the LM Studio API `id` (the string its
+			// OpenAI-compatible endpoint accepts as `model`). A profile persisted
+			// before the SDK removal could hold a differently-cased id or a
+			// filesystem path, so try a case-insensitive match before falling back
+			// to the conservative default model info.
+			const requestedLower = requested.toLowerCase()
+			const matchedId = Object.keys(models).find((id) => id.toLowerCase() === requestedLower)
+			if (matchedId) {
+				return { id: requested, info: models[matchedId] }
 			}
+
+			console.warn(
+				`[LMStudio] Model "${requested}" was not found in the current model list; using default model info. Reselect the model in settings if its context window or vision support looks wrong.`,
+			)
+		}
+
+		return {
+			id: requested || "",
+			info: openAiModelInfoSaneDefaults,
 		}
 	}
 
