@@ -133,6 +133,14 @@ discovery now uses `GET /api/v0/models` (falling back to `/v1/models`) over
 axios, keyed by the API `id`; `forceFullModelDetailsLoad` refreshes metadata
 rather than driving a websocket load.
 
+**Known follow-up (reported, not silenced):** `pnpm knip` regresses under zod 4.
+`knip@5.60.2` depends on `zod ^3.22.4` and calls `z.function().args(...)`, removed
+in v4, so it throws at startup under the repo-wide override. `knip@6.50.0` runs,
+but it renames issue types (the current `rules.classMembers` is rejected) and
+surfaces new error-severity findings (unlisted `vscode`, `attrib`/`robocopy`
+binaries). Fixing that is a separate knip-config migration; it is deliberately
+not folded into this change rather than papering over the findings with ignores.
+
 ## Advisories with no patched release — the decision rule
 
 The rule, stated once so it does not get re-litigated per advisory:
