@@ -1,0 +1,25 @@
+{
+	"title": "Wording and layout of a mode list steer an autonomous coding agent's choice",
+	"description": "<p>This deposit archives the raw data behind the paper &ldquo;Wording and layout of a mode list steer an autonomous coding agent's choice&rdquo;. It contains the per-call records for the E20, E20b, E20c and R0 batches and the E13-R closing round, together with the machine-written execution plans. It contains the blind adjudication packets with their verdicts and sealed joins, and the extractor-v4 re-derivation sidecars and report/recount files. It also contains the four pre-registration documents and the append-only protocol log that records every deviation and correction. Prompt files and transcript copies are excluded, because they are regenerable from results.jsonl (each record stores its full reply and the transcript digest). The 45-entry menu and its expected key are published here, so the fixture is burned and cannot serve as a blind test again; replications require a new fixture.</p>",
+	"creators": [
+		{
+			"name": "Arosemena, Xavier",
+			"affiliation": "Audare est Facere, Barendrecht, The Netherlands",
+			"orcid": "0009-0004-8308-8198"
+		}
+	],
+	"keywords": [
+		"mode selection",
+		"autonomous coding agent",
+		"prompt sensitivity",
+		"list layout",
+		"measurement invariance",
+		"reproducibility"
+	],
+	"license": "cc-by-4.0",
+	"upload_type": "dataset",
+	"access_right": "open",
+	"language": "eng",
+	"related_identifiers": [],
+	"_related_identifiers_note": "COMMENT (JSON has no comment syntax, so this sibling key carries it): related_identifiers is intentionally empty until the arXiv identifier resolves. When it does, add exactly one entry of the form {\"relation\": \"isSupplementTo\", \"identifier\": \"arXiv:YYMM.NNNNN\", \"scheme\": \"arxiv\"} where YYMM.NNNNN is the identifier arXiv assigned. Do not add a DOI for a journal that has not accepted the paper, and do not invent an identifier."
+}

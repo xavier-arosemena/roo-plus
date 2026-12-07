@@ -1,0 +1,105 @@
+% refs.bbl — pre-generated bibliography, committed so the build needs no bibtex.
+% Produced by hand in the journal's numbered (Vancouver) order; \bibitem order is the
+% citation number.  Regenerate with bibtex only if references change.
+\begin{thebibliography}{99}
+
+\bibitem{ref1}
+Roo+ (roo-plus) contributors. Mode list rendering: the modes prompt section, commit 1b55142 [Internet]. 2026 [cited 2026 Nov 24]. Available from: \url{https://github.com/xavier-arosemena/roo-plus/blob/1b55142e05/src/core/prompts/sections/modes.ts}
+
+\bibitem{ref2}
+GOV.UK Design System. Button [Internet]. [cited 2026 Nov 23]. Available from: \url{https://design-system.service.gov.uk/components/button}
+
+\bibitem{ref3}
+Microsoft. Menus: UI text guidelines [Internet]. [cited 2026 Nov 23]. Available from: \url{https://learn.microsoft.com/en-us/previous-versions/windows/desktop/bb246448(v=vs.85)}
+
+\bibitem{ref4}
+Kaley A. UI copy: UX guidelines for command names [Internet]. Nielsen Norman Group; [cited 2026 Nov 23]. Available from: \url{https://www.nngroup.com/articles/ui-copy}
+
+\bibitem{ref5}
+Li X, Qiao F, Gao X. Which metadata matters for LLM tool selection in MCP? Evidence from controlled factor-level interventions. arXiv:2610.14334 [Preprint]. 2026 [cited 2026 Nov 24]. Available from: \url{https://arxiv.org/abs/2610.14334}
+
+\bibitem{ref6}
+Liu Y, Han Z. Asking earns nothing: scoring the decision to act in BFCL multi-turn. arXiv:2610.04429 [Preprint]. 2026 [cited 2026 Nov 24]. Available from: \url{https://arxiv.org/abs/2610.04429}
+
+\bibitem{ref7}
+Sclar M, Choi Y, Tsvetkov Y, Suhr A. Quantifying language models' sensitivity to spurious features in prompt design: or, how I learned to start worrying about prompt formatting. arXiv:2310.11324 [Preprint]. 2023 [cited 2026 Nov 23]. Available from: \url{https://arxiv.org/abs/2310.11324}
+
+\bibitem{ref8}
+Biderman S, Schoelkopf H, Sutawika L, Gao L, Tow J, Abbasi B, et al. Lessons from the trenches on reproducible evaluation of language models. arXiv:2405.14782 [Preprint]. 2024 [cited 2026 Nov 23]. Available from: \url{https://arxiv.org/abs/2405.14782}
+
+\bibitem{ref9}
+Zheng L, Chiang WL, Sheng Y, Zhuang S, Wu Z, Zhuang Y, et al. Judging LLM-as-a-judge with MT-Bench and Chatbot Arena. arXiv:2306.05685 [Preprint]. 2023 [cited 2026 Nov 23]. Available from: \url{https://arxiv.org/abs/2306.05685}
+
+\bibitem{ref10}
+Wang P, Li L, Chen L, Cai Z, Sun D, Wang C, et al. Large language models are not fair evaluators. arXiv:2305.17926 [Preprint]. 2023 [cited 2026 Nov 23]. Available from: \url{https://arxiv.org/abs/2305.17926}
+
+\bibitem{ref11}
+Murdock BB Jr. The serial position effect of free recall. J Exp Psychol. 1962;64(5):482--8. doi:10.1037/h0045106
+
+\bibitem{ref12}
+Pirolli P, Card S. Information foraging. Psychol Rev. 1999;106(4):643--75. doi:10.1037/0033-295X.106.4.643
+
+\bibitem{ref13}
+Katz MA, Byrne MD. Effects of scent and breadth on use of site-specific search on e-commerce web sites. ACM Trans Comput-Hum Interact. 2003;10(3):198--220. doi:10.1145/937549.937551
+
+\bibitem{ref14}
+Liang P, Bommasani R, Lee T, Tsipras D, Soylu D, Yasunaga M, et al. Holistic evaluation of language models. arXiv:2211.09110 [Preprint]. 2022 [cited 2026 Nov 23]. Available from: \url{https://arxiv.org/abs/2211.09110}
+
+\bibitem{ref15}
+Pineau J, Vincent-Lamarre P, Sinha K, Larivi\`{e}re V, Beygelzimer A, d'Alch\'{e}-Buc F, et al. Improving reproducibility in machine learning research: a report from the NeurIPS 2019 reproducibility program. arXiv:2003.12206 [Preprint]. 2020 [cited 2026 Nov 23]. Available from: \url{https://arxiv.org/abs/2003.12206}
+
+\bibitem{ref16}
+Sculley D, Holt G, Golovin D, Davydov E, Phillips T, Ebner D, et al. Hidden technical debt in machine learning systems. arXiv:1503.05991 [Preprint]. 2015 [cited 2026 Nov 23]. Available from: \url{https://arxiv.org/abs/1503.05991}
+
+\bibitem{ref17}
+Kirichenko P, Ibrahim M, Chaudhuri K, et al. AbstentionBench: reasoning LLMs fail on unanswerable questions. arXiv:2506.09038 [Preprint]. 2025 [cited 2026 Nov 23]. Available from: \url{https://arxiv.org/abs/2506.09038}
+
+\bibitem{ref18}
+Kadavath S, Conerly T, Askell A, Henighan T, Drain D, Perez E, et al. Language models (mostly) know what they know. arXiv:2207.05221 [Preprint]. 2022 [cited 2026 Nov 23]. Available from: \url{https://arxiv.org/abs/2207.05221}
+
+\bibitem{ref19}
+Farquhar S, Kossen J, Kuhn L, Gal Y. Detecting hallucinations in large language models using semantic entropy. Nature. 2024;630(8017):625--30. doi:10.1038/s41586-024-07421-0
+
+\bibitem{ref20}
+Kuhn L, Gal Y, Farquhar S. Semantic uncertainty: linguistic invariances for uncertainty estimation in natural language generation. arXiv:2302.09664 [Preprint]. 2023 [cited 2026 Nov 23]. Available from: \url{https://arxiv.org/abs/2302.09664}
+
+\bibitem{ref21}
+Schick T, Dwivedi-Yu J, Dess\`{i} R, Raileanu R, Lomeli M, Hambro E, et al. Toolformer: language models can teach themselves to use tools. arXiv:2302.04761 [Preprint]. 2023 [cited 2026 Nov 23]. Available from: \url{https://arxiv.org/abs/2302.04761}
+
+\bibitem{ref22}
+Qin Y, Liang S, Ye Y, Zhu K, Yan L, Lu Y, et al. ToolLLM: facilitating large language models to master 16000+ real-world APIs. arXiv:2307.16789 [Preprint]. 2023 [cited 2026 Nov 23]. Available from: \url{https://arxiv.org/abs/2307.16789}
+
+\bibitem{ref23}
+Patil SG, Zhang T, Wang X, Gonzalez JE. Gorilla: large language model connected with massive APIs. arXiv:2305.15334 [Preprint]. 2023 [cited 2026 Nov 23]. Available from: \url{https://arxiv.org/abs/2305.15334}
+
+\bibitem{ref24}
+Li M, Zhao Y, Yu B, Song F, Li H, Guo H, et al. API-Bank: a comprehensive benchmark for tool-augmented LLMs. arXiv:2304.08244 [Preprint]. 2023 [cited 2026 Nov 23]. Available from: \url{https://arxiv.org/abs/2304.08244}
+
+\bibitem{ref25}
+Liu NF, Lin K, Hewitt J, Paranjape A, Bevilacqua M, Petroni F, et al. Lost in the middle: how language models use long contexts. arXiv:2307.03172 [Preprint]. 2023 [cited 2026 Nov 23]. Available from: \url{https://arxiv.org/abs/2307.03172}
+
+\bibitem{ref26}
+Ouyang L, Wu J, Jiang X, Almeida D, Wainwright C, Mishkin P, et al. Training language models to follow instructions with human feedback. arXiv:2203.02155 [Preprint]. 2022 [cited 2026 Nov 23]. Available from: \url{https://arxiv.org/abs/2203.02155}
+
+\bibitem{ref27}
+Wei J, Wang X, Schuurmans D, Bosma M, Ichter B, Xia F, et al. Chain-of-thought prompting elicits reasoning in large language models. arXiv:2201.11903 [Preprint]. 2022 [cited 2026 Nov 23]. Available from: \url{https://arxiv.org/abs/2201.11903}
+
+\bibitem{ref28}
+Geirhos R, Jacobsen JH, Michaelis C, Zemel R, Brendel W, Bethge M, et al. Shortcut learning in deep neural networks. Nat Mach Intell. 2020;2(11):665--73. doi:10.1038/s42256-020-00257-z
+
+\bibitem{ref29}
+Hooker S. The hardware lottery. Commun ACM. 2021;64(12):58--65. doi:10.1145/3467017
+
+\bibitem{ref30}
+Mitchell M, Wu S, Zaldivar A, Barnes P, Vasserman L, Hutchinson B, et al. Model cards for model reporting. arXiv:1810.03993 [Preprint]. 2018 [cited 2026 Nov 23]. Available from: \url{https://arxiv.org/abs/1810.03993}
+
+\bibitem{ref31}
+Kawaletz L, Plag I. Predicting the semantics of English nominalizations [Internet]. 2015 [cited 2026 Nov 23]. Available from: \url{https://www.anglistik3.hhu.de/fileadmin/redaktion/Fakultaeten/Philosophische_Fakultaet/Anglistik_und_Amerikanistik/Ang3_Linguistics/Dateien/Detailseiten/Plag/Kawaletz_Plag2015_Predicting_the_semantics_of_English_nominalizations.pdf}
+
+\bibitem{ref32}
+Barsalou LW, Wilson CD, Hasenkamp W. On the vices of nominalization and the virtues of contextualizing [Internet]. 2010 [cited 2026 Nov 23]. Available from: \url{https://barsaloulab.org/Online_Articles/2010-Barsalou_et_al-chap-nominalization_contextualizing.pdf}
+
+\bibitem{ref33}
+Raskin J. The humane interface: new directions for designing interactive systems. Boston (MA): Addison-Wesley Professional; 2000.
+
+\end{thebibliography}
