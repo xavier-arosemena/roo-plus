@@ -8,16 +8,16 @@ Everything needed to submit one Research Article, the compliance evidence, and t
 
 Two placeholders remain in the manuscript, and the eight items below follow.
 
-| #   | Item                                                   | Placeholder | Where                             | Status                                             |
-| --- | ------------------------------------------------------ | ----------- | --------------------------------- | -------------------------------------------------- |
-| 1   | Archived release DOI for the data                      | `[[DOI]]`   | Data availability statement       | Open — mint on Zenodo or OSF from a frozen release |
-| 2   | DOI for the supplementary materials                    | `[[DOI]]`   | Supplementary materials statement | Open — may be the same DOI as item 1               |
-| 3   | APC payment and waiver decision                        | —           | Pre-submission checklist          | Open — see §9                                      |
-| 4   | Figures 1–3 as image files                             | —           | `figures/`                        | Open — 600 dpi, RGB, no colour, no border          |
-| 5   | Reference metadata verification                        | —           | References                        | Open — check 11, 12, 13, 19, 28, 29, 33 first      |
-| 6   | Retrospective timestamped deposit of the registrations | —           | Cover letter                      | Recommended — see §3                               |
-| 7   | One sentence on the correspondence address             | —           | Cover letter                      | Recommended — see §2                               |
-| 8   | `.docx` conversion and table styling                   | —           | Output                            | Open — see §6                                      |
+| #   | Item                                                   | Placeholder               | Where                             | Status                                                      |
+| --- | ------------------------------------------------------ | ------------------------- | --------------------------------- | ----------------------------------------------------------- |
+| 1   | Archived release DOI for the data                      | `10.5281/zenodo.24932883` | Data availability statement       | Done — minted from the `paper-routing-benchmark-v1` release |
+| 2   | DOI for the supplementary materials                    | `10.5281/zenodo.24932883` | Supplementary materials statement | Done — same deposit as item 1                               |
+| 3   | APC payment and waiver decision                        | —                         | Pre-submission checklist          | Open — see §9                                               |
+| 4   | Figures 1–3 as image files                             | —                         | `figures/`                        | Open — 600 dpi, RGB, no colour, no border                   |
+| 5   | Reference metadata verification                        | —                         | References                        | Open — check 11, 12, 13, 19, 28, 29, 33 first               |
+| 6   | Retrospective timestamped deposit of the registrations | —                         | Cover letter                      | Recommended — see §3                                        |
+| 7   | One sentence on the correspondence address             | —                         | Cover letter                      | Recommended — see §2                                        |
+| 8   | `.docx` conversion and table styling                   | —                         | Output                            | Open — see §6                                               |
 
 Resolved in this revision: author name, affiliation, corresponding email, ORCID, funding statement, repository URL, reference 1 (corporate author plus commit), reference 6 (authors supplied), and the AI disclosure (client, version and model).
 

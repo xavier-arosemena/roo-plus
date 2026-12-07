@@ -82,8 +82,8 @@ H.5.2   User Interfaces
 
 ## TO BE COMPLETED BY AUTHOR
 
-| Item                                  | Note                                                                                                                                                            |
-| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| arXiv identifier (`arXiv:YYMM.NNNNN`) | Assigned by arXiv at submission; not yet known. Leave the citation placeholder in [`main.tex`](main.tex) / [`ZENODO.md`](ZENODO.md) until it resolves.          |
-| Endorsement code (if requested)       | arXiv gates some first submissions behind an endorsement for `cs.SE`. The form states whether one is needed; see `HANDOFF.md` Step 2.                           |
-| Data DOI (`10.5281/zenodo.NNNNNNN`)   | Only after the Zenodo deposit exists; see [`ZENODO.md`](ZENODO.md). The `[[DOI]]` placeholder in the manuscript's data-availability statement stays until then. |
+| Item                                  | Note                                                                                                                                                                        |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| arXiv identifier (`arXiv:YYMM.NNNNN`) | Assigned by arXiv at submission; not yet known. Leave the citation placeholder in [`main.tex`](main.tex) / [`ZENODO.md`](ZENODO.md) until it resolves.                      |
+| Endorsement code (if requested)       | arXiv gates some first submissions behind an endorsement for `cs.SE`. The form states whether one is needed; see `HANDOFF.md` Step 2.                                       |
+| Data DOI                              | **`10.5281/zenodo.24932883`** — minted from the `paper-routing-benchmark-v1` release; verified to resolve. Recorded in [`main.tex`](main.tex) and [`ZENODO.md`](ZENODO.md). |

@@ -5,45 +5,44 @@ release and mints a DOI. The repository carries [`.zenodo.json`](../../../../.ze
 its root, so the archived record inherits the title, description, creators, keywords,
 licence, upload type, access right and language rather than Zenodo's defaults.
 
-**Status at this commit:** the integration has not been enabled (it requires the author's
-OAuth login), so **no DOI was minted**. Both `[[DOI]]` placeholders remain — one in the
-manuscript's data-availability statement (`main.tex`) and the release body below. Do not
-replace either until the DOI resolves.
+**Status:** the integration is enabled and the release `paper-routing-benchmark-v1` is
+published. The dataset DOI is **`10.5281/zenodo.24932883`** — verified against the Zenodo API
+and confirmed to resolve via `doi.org`. It has been recorded in this file, in the
+manuscript's data-availability statement ([`main.tex`](main.tex)), and in the submission-pack
+README.
 
 ---
 
-## 1. The one-time click path (author only)
+## 1. The one-time click path (author only) — already done
 
-Zenodo only captures releases published **while** the integration is enabled, so this must
-be done **before** the release is created.
+Zenodo only captures releases published **while** the integration is enabled. This was
+completed before the release was created:
 
 1. Sign in at <https://zenodo.org> **with GitHub**.
 2. Open **Settings → GitHub** (<https://zenodo.org/account/settings/github/>).
 3. Find `xavier-arosemena/roo-plus` in the repository list and flip its toggle **On**.
 4. From that moment every **new** GitHub release on that repository is archived
-   automatically. Releases made before the toggle was flipped are **not** captured.
+   automatically.
 
 Order matters: **tag → release → Zenodo archive**. Doing it backwards archives an untagged
 state and mints a DOI for the wrong object; that is the one error a new version cannot
 repair.
 
-## 2. The exact release title and body
+## 2. The exact release title and body (as published)
 
-Create the GitHub release from the annotated tag `paper-routing-benchmark-v1`. Zenodo
-inherits the release **title** as the record title and the release **body** as the record
-description, so both are written for a reader of the dataset — not "v1" and a changelog.
+The GitHub release was created from the annotated tag `paper-routing-benchmark-v1`.
 
-**Release title** (paste exactly):
+**Release title** (as published):
 
 ```
 Wording and layout of a mode list steer an autonomous coding agent's choice — data snapshot
 ```
 
-**Release body** (paste exactly; Markdown):
+**Release body** (as published; Markdown):
 
 ```markdown
 Raw data snapshot behind the paper "Wording and layout of a mode list steer an autonomous
-coding agent's choice" (arXiv preprint; dataset DOI to be assigned: [[DOI]]).
+coding agent's choice" (arXiv preprint; dataset DOI: 10.5281/zenodo.24932883).
 
 This release contains the per-call records for the E20, E20b, E20c and R0 batches and the
 E13-R closing round, the machine-written execution plans, the blind adjudication packets with
@@ -61,37 +60,27 @@ Files are enumerated, with row counts and SHA-256 digests, in
 docs/research/manuscripts/arxiv-2026-12/DATA-SNAPSHOT.md.
 ```
 
-## 3. Verification command (query the API, not the UI)
+## 3. Verification (performed, recorded)
 
-After the release is published and Zenodo has had a few minutes to archive it, query the
-Zenodo API for the release **title** and read back the minted DOI:
-
-```sh
-curl -sG 'https://zenodo.org/api/records' \
-  --data-urlencode 'q=title:"Wording and layout of a mode list"' \
-  --data-urlencode 'size=5' \
-  | python3 -c 'import sys,json; d=json.load(sys.stdin); [print(h["metadata"]["title"], "|", h.get("doi") or h["metadata"].get("doi"), "|", h.get("links",{}).get("self")) for h in d.get("hits",{}).get("hits",[])]'
-```
-
-Accept the record only if its printed title matches the release title above. Then confirm
-the DOI resolves before recording it:
+The record was verified by querying the Zenodo API (not the UI) and by confirming the DOI
+resolves:
 
 ```sh
-curl -sI https://doi.org/10.5281/zenodo.NNNNNNN | head -1    # expect: HTTP/2 302 (or 200)
+curl -s https://zenodo.org/api/records/24932883   # title, creators, license, resource_type
+curl -sI https://doi.org/10.5281/zenodo.24932883  # 302 -> zenodo record -> 200
 ```
 
-**Record the DOI in this file only once the `doi.org` request resolves.** Until then the
-placeholders stay.
+Result: title matches, `resource_type: dataset`, `license: cc-by-4.0`, `access_right: open`,
+`language: eng`, creator `Arosemena, Xavier` (ORCID 0009-0004-8308-8198, affiliation
+Audare est Facere, Barendrecht, The Netherlands).
 
-## 4. The three places the DOI goes afterwards
+## 4. The three places the DOI goes
 
-Once the DOI resolves (`10.5281/zenodo.NNNNNNN`):
-
-1. **The manuscript's data-availability statement** — replace `[[DOI]]` in
-   [`main.tex`](main.tex) (the `Data availability` section) with the dataset DOI.
-2. **The repository `[[DOI]]` placeholders** — the README's data-availability lines.
-3. **The arXiv comments field, on v2** — not v1, which is already posted; add the DOI to the
-   comments when the paper is revised.
+| #   | Place                                                                 | Status                                                                                            |
+| --- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| 1   | The manuscript's data-availability statement ([`main.tex`](main.tex)) | **Done** — recorded in this revision                                                              |
+| 2   | The repository `[[DOI]]` placeholders (submission-pack README)        | **Done** — recorded in this revision                                                              |
+| 3   | The arXiv comments field                                              | **Pending v2** — add `10.5281/zenodo.24932883` to the comments when the paper is revised (not v1) |
 
 Do **not** put the dataset DOI in the arXiv **DOI** metadata field (that field is for the
 paper's own arXiv DOI, `10.48550/arXiv.YYMM.NNNNN`), and do not add a journal DOI before a

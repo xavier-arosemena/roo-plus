@@ -3,6 +3,9 @@
 This file freezes and identifies every artefact the paper's numbers depend on, so a
 reader can verify the snapshot against the paper by following this file alone.
 
+**Archived as:** Zenodo record [`10.5281/zenodo.24932883`](https://doi.org/10.5281/zenodo.24932883),
+minted from the `paper-routing-benchmark-v1` release.
+
 All paths are relative to the repository root. Digests are **SHA-256** of the file as
 committed. Row counts are lines of the named JSONL file (one JSON object per line).
 
