@@ -157,13 +157,13 @@ Ready to paste, with three bracketed fields.
 >
 > **Why it suits this journal.** The paper is an empirical study of an interactive AI system's behaviour under a design change, and it reports the measurement apparatus as part of the result: the scoring construct, the instrument's stability, the extractor's error rate and the five claims we withdrew. We believe the stability bound is the first published measurement of its kind for a commercial endpoint at this outcome granularity, and it is directly usable by other groups evaluating prompt or interface changes.
 >
-> **Prior disclosure.** Two non-peer-reviewed posts on the project's public discussion forum summarise the same experiments: [URL 1] and [URL 2]. Neither is a journal article or a preprint. This manuscript adds the second round of 1,588 calls in the shipping layout, the time-aware statistics, the corrected position result and the construct-sensitivity analysis, and it withdraws five claims from the earlier material. We disclose this so that the editorial decision is made with the full publication history in view.
+> **Prior disclosure.** A preprint of this manuscript is publicly available under CC BY 4.0 at https://doi.org/10.5281/zenodo.25003582, and the data, code and adjudication records are archived at https://doi.org/10.5281/zenodo.24932883. Earlier, two non-peer-reviewed posts on the project's public discussion forum summarised the same experiments: [URL 1] and [URL 2]; neither is a journal article. This manuscript adds the second round of 1,588 calls in the shipping layout, the time-aware statistics, the corrected position result and the construct-sensitivity analysis, and it withdraws five claims from the earlier material. We disclose this so that the editorial decision is made with the full publication history in view.
 >
 > **Correspondence address.** The corresponding address is the author's long-standing research correspondence address; the author is a graduate of that university and holds no appointment there, and the research was conducted and funded through the affiliation listed in the byline.
 >
 > **Competing interests.** The author maintains the software whose mode catalogue is evaluated, and the paper's central recommendation contradicts advice the same programme published five days before this submission. We draw attention to that reversal rather than leaving it to be discovered, because it is the clearest evidence available of the independence of the analysis from the product's interests.
 >
-> The manuscript is original, is not under consideration elsewhere, and has not been published in any journal. All data, code and adjudication records are publicly available, and an archived release with a DOI will be deposited before publication.
+> The manuscript is original, is not under consideration elsewhere, and has not been published in any journal. All data, code and adjudication records are publicly available, and an archived release with a DOI is available at https://doi.org/10.5281/zenodo.24932883.
 >
 > Yours sincerely,
 > Xavier Arosemena
