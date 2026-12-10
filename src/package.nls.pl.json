@@ -1,6 +1,6 @@
 {
 	"extension.displayName": "Roo+",
-	"extension.description": "Roo Plus: lokalny (local-first), bring-your-own-model, agentowy dodatek IDE, który czyni Twoje wydatki na AI czytelnymi, a wiedzę przenośną — bez chmury, bez lock-inu, bez cichych regresji — napędzany kuratorowanym katalogiem 302 trybów.",
+	"extension.description": "Asystent programowania agentowego, który należy do Ciebie. Open source, local-first, przynieś własny model.",
 	"command.newTask.title": "Nowe Zadanie",
 	"command.explainCode.title": "Wyjaśnij Kod",
 	"command.fixCode.title": "Napraw Kod",

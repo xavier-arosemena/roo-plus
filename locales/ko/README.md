@@ -25,12 +25,16 @@
   </a>
 </p>
 
-Roo+는 **Zoo Code의 포크**입니다. **301개 모드 카탈로그**에서 **90개의 맞춤형 모드**를 사전 로드한 AI 개발 어시스턴트로, **MCP 지원**과 **25개 이상의 공급자**를 제공합니다.
+**당신이 소유한 에이전트형 코딩 어시스턴트**
+
+오픈 소스 및 로컬 우선: 자신의 모델을 가져오고, 각 작업의 비용을 확인하며, 코드를 자신의 컴퓨터에 보관하세요.
+
+Roo+는 VS Code, VSCodium 및 기타 Open VSX 편집기용 오픈 소스(Apache-2.0) 에이전트형 코딩 확장 프로그램입니다. 무료이며 계정도 텔레메트리도 없습니다. 자신의 API 키를 사용하거나 Ollama로 완전히 로컬 모델을 실행하므로, 프롬프트와 파일은 선택한 제공업체로만 전송됩니다.
 
 ## 설치
 
-1. **VS Code** 또는 **VS Codium**을 엽니다.
-2. **확장 프로그램**으로 이동합니다 (`Ctrl+Shift+X` / `Cmd+Shift+X`).
+1. **VS Code** 또는 **VSCodium**을 엽니다.
+2. **확장** (`Ctrl+Shift+X` / `Cmd+Shift+X`)으로 이동합니다.
 3. **"Roo+"**를 검색합니다.
 4. **설치**를 클릭합니다.
 
@@ -42,19 +46,17 @@ Roo+는 더 이상 VS Code Marketplace를 통해 배포되지 않습니다. Open
 # Open VSX
 ovsx install xavier-arosemena/roo-plus
 
-# GitHub 릴리스: 먼저 .vsix를 다운로드합니다
+# GitHub 릴리스: 먼저 .vsix 다운로드
 code --install-extension roo-plus-<version>.vsix
 ```
 
-또는 영어 README의 [빠른 시작](../../README.md#quick-start) 섹션을 따라 소스에서 빌드합니다.
-
 ## 리소스
 
-- **[전체 README (영어)](../../README.md)** — Roo+의 전체 문서.
-- **[기여 방법](./CONTRIBUTING.md)** — 프로젝트에 기여하는 방법 안내.
-- **[GitHub Issues](https://github.com/xavier-arosemena/roo-plus/issues)** — 버그를 보고하고 개발을 확인합니다.
-- **[GitHub Discussions](https://github.com/xavier-arosemena/roo-plus/discussions)** — 아이디어를 공유하고 커뮤니티에 참여합니다.
+- **[전체 README (영어)](../../README.md)**: Roo+ 전체 문서.
+- **[기여하기](./CONTRIBUTING.md)**: 프로젝트 기여 가이드.
+- **[GitHub 이슈](https://github.com/xavier-arosemena/roo-plus/issues)**: 버그를 신고하고 개발을 팔로우하세요.
+- **[GitHub 토론](https://github.com/xavier-arosemena/roo-plus/discussions)**: 아이디어를 공유하고 커뮤니티에 참여하세요.
 
 ---
 
-**Roo+를 즐기세요!** 질문이나 기능 아이디어가 있다면 [issue](https://github.com/xavier-arosemena/roo-plus/issues)를 열거나 [discussion](https://github.com/xavier-arosemena/roo-plus/discussions)을 시작하세요.
+**Roo+를 즐기세요!** 질문이나 기능 아이디어가 있다면 [이슈](https://github.com/xavier-arosemena/roo-plus/issues)를 열거나 [토론](https://github.com/xavier-arosemena/roo-plus/discussions)을 시작하세요.

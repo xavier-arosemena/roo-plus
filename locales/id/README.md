@@ -25,18 +25,22 @@
   </a>
 </p>
 
-Roo+ adalah **fork dari Zoo Code**: asisten pengembangan AI dengan **90 mode kustom yang sudah dimuat** dari katalog **301 mode**, plus dukungan **MCP** dan **25+ penyedia**.
+**Asisten coding agentik milik Anda**
+
+Open source dan local-first: bawa model Anda sendiri, lihat biaya setiap tugas, dan simpan kode Anda di mesin Anda.
+
+Roo+ adalah ekstensi coding agentik open source (Apache-2.0) untuk VS Code, VSCodium, dan editor Open VSX lainnya. Gratis, tanpa akun dan tanpa telemetri. Anda membawa kunci API sendiri, atau menjalankan model sepenuhnya lokal melalui Ollama, sehingga prompt dan file Anda hanya dikirim ke penyedia yang Anda pilih.
 
 ## Instalasi
 
-1. Buka **VS Code** atau **VS Codium**.
+1. Buka **VS Code** atau **VSCodium**.
 2. Buka **Extensions** (`Ctrl+Shift+X` / `Cmd+Shift+X`).
 3. Cari **"Roo+"**.
-4. Klik **Install**.
+4. Klik **Instal**.
 
-Roo+ tidak lagi didistribusikan melalui VS Code Marketplace; instal dari Open VSX atau rilis GitHub.
+Roo+ tidak lagi didistribusikan melalui VS Code Marketplace; pasang dari Open VSX atau rilis GitHub.
 
-Atau instal langsung dari baris perintah:
+Atau pasang langsung dari baris perintah:
 
 ```bash
 # Open VSX
@@ -46,15 +50,13 @@ ovsx install xavier-arosemena/roo-plus
 code --install-extension roo-plus-<version>.vsix
 ```
 
-Atau bangun dari sumber kode dengan mengikuti bagian [Panduan Memulai Cepat](../../README.md#quick-start) pada README bahasa Inggris.
+## Sumber Daya
 
-## Sumber daya
-
-- **[README lengkap (Inggris)](../../README.md)** — Dokumentasi lengkap Roo+.
-- **[Cara berkontribusi](./CONTRIBUTING.md)** — Panduan untuk berkontribusi ke proyek.
-- **[Issue GitHub](https://github.com/xavier-arosemena/roo-plus/issues)** — Laporkan bug dan pantau pengembangan.
-- **[Diskusi GitHub](https://github.com/xavier-arosemena/roo-plus/discussions)** — Bagikan ide dan ikut serta dalam komunitas.
+- **[README lengkap (Inggris)](../../README.md)**: Dokumentasi lengkap Roo+.
+- **[Cara berkontribusi](./CONTRIBUTING.md)**: Panduan untuk berkontribusi pada proyek.
+- **[GitHub Issues](https://github.com/xavier-arosemena/roo-plus/issues)**: Laporkan bug dan ikuti perkembangannya.
+- **[GitHub Discussions](https://github.com/xavier-arosemena/roo-plus/discussions)**: Bagikan ide dan ikuti komunitas.
 
 ---
 
-**Nikmati Roo+!** Jika kamu punya pertanyaan atau ide fitur, buka [issue](https://github.com/xavier-arosemena/roo-plus/issues) atau mulai [diskusi](https://github.com/xavier-arosemena/roo-plus/discussions).
+**Nikmati Roo+!** Jika Anda punya pertanyaan atau ide fitur, buka [issue](https://github.com/xavier-arosemena/roo-plus/issues) atau mulai [diskusi](https://github.com/xavier-arosemena/roo-plus/discussions).

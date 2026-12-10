@@ -383,7 +383,13 @@ jobs:
           if [ -z "$changelog_content" ]; then
             changelog_content="Release ${tag_name}"
           fi
-          printf "%s\n" "$changelog_content" > /tmp/roo-plus-release-notes.md
+          # Canonical first line (surface copy). Version-led, no em dashes, no
+          # competitor names; the CHANGELOG section follows beneath it.
+          first_line="Roo+ ${package_version}: the agentic coding assistant you own. Full details on the site: https://audareestfacere.com/en/roo-plus/"
+          {
+            printf "%s\n\n" "$first_line"
+            printf "%s\n" "$changelog_content"
+          } > /tmp/roo-plus-release-notes.md
 
           if gh release view "$tag_name" >/dev/null 2>&1; then
             gh release upload "$tag_name" "$vsix_path" --clobber

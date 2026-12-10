@@ -1,6 +1,6 @@
 {
 	"extension.displayName": "Roo+",
-	"extension.description": "Roo Plus: extensió IDE agèntica local-first i bring-your-own-model que fa que la teva despesa en IA sigui llegible i el teu coneixement portable — sense cloud, sense lock-in, sense regressions silencioses — impulsada per un catàleg seleccionat de 302 modes.",
+	"extension.description": "L'assistent de codificació agèntica que és teu. Codi obert, local-first, porta el teu propi model.",
 	"command.newTask.title": "Nova Tasca",
 	"command.explainCode.title": "Explicar Codi",
 	"command.fixCode.title": "Corregir Codi",

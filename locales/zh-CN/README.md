@@ -25,18 +25,22 @@
   </a>
 </p>
 
-Roo+ 是 **Zoo Code 的一个分支**：一款 AI 开发助手，内置来自 **301 个模式目录**的 **90 个自定义模式**，并支持 **MCP** 和 **25+ 提供商**。
+**属于你的智能体编程助手**
+
+开源且本地优先：自带模型，查看每个任务的成本，并将代码保留在你自己的机器上。
+
+Roo+ 是一款面向 VS Code、VSCodium 及其他 Open VSX 编辑器的开源（Apache-2.0）智能体编程扩展。它免费、无需账户、无遥测。你可以自带 API 密钥，或通过 Ollama 运行完全本地的模型，因此你的提示和文件只会发送给你选择的提供商。
 
 ## 安装
 
-1. 打开 **VS Code** 或 **VS Codium**。
+1. 打开 **VS Code** 或 **VSCodium**。
 2. 进入 **扩展**（`Ctrl+Shift+X` / `Cmd+Shift+X`）。
-3. 搜索 **"Roo+"**。
+3. 搜索 **“Roo+”**。
 4. 点击 **安装**。
 
 Roo+ 不再通过 VS Code Marketplace 分发；请从 Open VSX 或 GitHub 发布版本安装。
 
-或者直接从命令行安装：
+或直接从命令行安装：
 
 ```bash
 # Open VSX
@@ -46,15 +50,13 @@ ovsx install xavier-arosemena/roo-plus
 code --install-extension roo-plus-<version>.vsix
 ```
 
-或者按照英文 README 的[快速入门](../../README.md#quick-start)部分从源码构建。
-
 ## 资源
 
-- **[完整 README（英文）](../../README.md)** — Roo+ 的完整文档。
-- **[如何贡献](./CONTRIBUTING.md)** — 参与项目贡献的指南。
-- **[GitHub Issues](https://github.com/xavier-arosemena/roo-plus/issues)** — 报告错误并跟踪开发进度。
-- **[GitHub Discussions](https://github.com/xavier-arosemena/roo-plus/discussions)** — 分享想法并参与社区。
+- **[完整 README（英文）](../../README.md)**：Roo+ 的完整文档。
+- **[如何贡献](./CONTRIBUTING.md)**：项目贡献指南。
+- **[GitHub Issues](https://github.com/xavier-arosemena/roo-plus/issues)**：报告错误并关注开发进展。
+- **[GitHub Discussions](https://github.com/xavier-arosemena/roo-plus/discussions)**：分享想法并参与社区。
 
 ---
 
-**享受 Roo+！** 如果你有疑问或功能想法，请打开一个 [issue](https://github.com/xavier-arosemena/roo-plus/issues) 或发起一个 [discussion](https://github.com/xavier-arosemena/roo-plus/discussions)。
+**尽情享用 Roo+！** 如果你有疑问或功能想法，请提交 [issue](https://github.com/xavier-arosemena/roo-plus/issues) 或发起 [discussion](https://github.com/xavier-arosemena/roo-plus/discussions)。
