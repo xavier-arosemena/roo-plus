@@ -271,6 +271,21 @@ the hashes of both builds are recorded in
 Refuse direct `git push` to `master`: Husky's `pre-commit`/`pre-push` reject it,
 and the rebase-merge path is what makes the guard deterministic.
 
+## Release notes first line
+
+The stable GitHub release body is generated in
+[`marketplace-publish.yml`](../../.github/workflows/marketplace-publish.yml:363) from the CHANGELOG
+line-base section, and **prepends** this one line (canonical copy, do not paraphrase):
+
+```
+Roo+ <version>: the agentic coding assistant you own. Full details on the site: https://audareestfacere.com/en/roo-plus/
+```
+
+- `<version>` is substituted from `src/package.json` at release time, so the body never
+  hard-codes a version, date, download count or mode count.
+- No em dashes, no competitor names; the site page is the canonical "learn more" link.
+- Pre-release builds do not create a GitHub release, so only stable releases carry this line.
+
 ## Verification snippets
 
 ```bash

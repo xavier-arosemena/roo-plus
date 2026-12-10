@@ -12,7 +12,7 @@
 </div>
 
 <div align="center">
-  <img src="./assets/banner.png" alt="Roo+ — The local-first, bring-your-own-model agentic IDE extension that makes your AI spend legible and your knowledge portable" />
+  <img src="./assets/banner.png" alt="Roo+ - the agentic coding assistant you own" width="100%" />
 </div>
 <br/>
 
@@ -36,142 +36,57 @@
 
 <br/>
 
-<h1 align="center">🦾 Roo+ (roo-plus)</h1>
-<h3 align="center">The local-first, bring-your-own-model agentic IDE extension that makes your AI spend legible and your knowledge portable — <br/>
-no cloud, no lock-in, no silent regressions — powered by a curated 302-mode catalog.</h3>
+# Roo+
 
-<p align="center">
-  Roo+ is a <strong>fork of <a href="https://github.com/Zoo-Code-Org/Zoo-Code">Zoo Code</a></strong> (originally forked from <a href="https://github.com/RooVeterinaryInc/roo-cline">Roo Code</a> / <a href="https://github.com/cline/cline">Cline</a>).
-</p>
+**The agentic coding assistant you own.**
 
-## ✨ What is Roo+?
+Open-source and local-first: bring your own model, see what every task costs, and keep your code on your machine.
 
-Roo+ is an agentic IDE extension that ships with **90 specialized modes** pre-loaded from a curated catalog of **302 modes**, plus the features and tailored configuration that modern development workflows demand. Everything runs on **your own models** — so your **AI spend stays legible**, your **knowledge stays portable**, and nothing happens silently behind your back.
+Roo+ is an open-source (Apache-2.0) agentic coding extension for VS Code, VSCodium and other Open VSX editors. It is free, with no account and no telemetry. You bring your own API key, or run a fully local model through Ollama, so your prompts and files go only to the provider you choose.
 
-| Feature                        | Description                                                                                                                                                                                                                                   |
-| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 🎯 **Custom Modes Library**    | **90 specialized modes** pre-loaded for every task                                                                                                                                                                                            |
-| 🤖 **AI Agent Team**           | Multiple AI agents working together in your editor                                                                                                                                                                                            |
-| 🔌 **MCP Support**             | Full Model Context Protocol integration                                                                                                                                                                                                       |
-| 🌍 **Multi-Provider**          | Works with Anthropic, OpenAI, Gemini, Ollama, and 25+ providers                                                                                                                                                                               |
-| 📦 **Bulk Mode Install**       | Install multiple modes at once from the Mode Marketplace with checkboxes, scope selection, and progress tracking (v3.75.0)                                                                                                                    |
-| 🛠️ **Terminal Integration**    | Smart terminal with shell integration                                                                                                                                                                                                         |
-| 📁 **Tree-Sitter Code Index**  | Intelligent code understanding for 30+ languages with reliable Semble search, diagnostics, and release-governed binaries (v3.77.0, v3.77.1)                                                                                                   |
-| 🧮 **Accurate Context Window** | Trusted, real context-window metrics with no fabricated token counts in the task header (v3.77.0)                                                                                                                                             |
-| 🔒 **Atomic File Writing**     | Safe, crash-proof file operations                                                                                                                                                                                                             |
-| 🛡️ **Typed Message Protocol**  | All 232 webview↔extension message types schema-registered and runtime-validated at the boundary; fail-closed with zero `any` escapes (v3.78.0)                                                                                                |
-| 🔐 **Privacy-first & Trust**   | Zero telemetry by design — no PostHog, no analytics; untrusted workspaces are gated and first-use binaries require explicit consent (v3.88.0). See the [Privacy Policy](https://github.com/xavier-arosemena/roo-plus/blob/master/PRIVACY.md). |
-| ⚡ **Webview Reliability**     | Bounded task-history (per-workspace), custom-modes, and chat-message payloads fix the gray frozen webview (v3.88.1–v3.88.9)                                                                                                                   |
-| 🌐 **Localization**            | Available in 18+ languages                                                                                                                                                                                                                    |
+Why Roo+:
 
-<br/>
+- Local-first privacy: no account, no telemetry, and your code stays on your machine.
+- Bring your own model: 25+ providers, or a fully local model, with your own key stored locally.
+- Legible AI spend: every task shows its input, output, cache and reasoning tokens and the computed cost, subtasks included.
+- Open source, Apache-2.0, free.
 
----
+Install:
 
-## 🧭 The Roo+ Promise
+- Open VSX: https://open-vsx.org/extension/xavier-arosemena/roo-plus
+- Or download the .vsix from Releases: https://github.com/xavier-arosemena/roo-plus/releases
+- In VS Code or VSCodium: open Extensions (Ctrl+Shift+X), search "Roo+", install.
 
-Roo+ is built on one promise: **your AI spend is legible, your knowledge is portable, and nothing happens behind your back.**
+Learn more, with the full FAQ: https://audareestfacere.com/en/roo-plus/
 
-| Principle                       | What it means for you                                                                                           |
-| ------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| 💸 **Legible AI spend**         | Know what every task costs — up front and as it runs. Honest numbers, never hidden, never surprising.           |
-| 🧳 **Portable knowledge**       | Your files stay yours. Standard-compatible (`AGENTS.md` / `CLAUDE.md`), with no lock-in to any cloud or vendor. |
-| 🛡️ **No silent regressions**    | A trust ladder from _visible → supervised → autonomous_ — no silent "auto-approve everything".                  |
-| 🗂️ **Curated 302-mode catalog** | 90 modes pre-loaded, 302 in the catalog — expert help for almost every job.                                     |
+<!-- keep the existing attribution line as-is, do not move it into promo sections -->
 
-> 📌 The [Roadmap](ROADMAP.md) is built around the same three priorities: **cost control, a calmer approval experience, and knowledge that survives across sessions**.
+Roo+ is a **fork of [Zoo Code](https://github.com/Zoo-Code-Org/Zoo-Code)** (originally forked from [Roo Code](https://github.com/RooVeterinaryInc/roo-cline) / [Cline](https://github.com/cline/cline)).
 
 <br/>
 
 ---
 
-## 🎯 Custom Modes Library
+## How the agent works
 
-Roo+ ships with **90 specialized AI modes** pre-configured and ready to use. Switch between them instantly to get expert-level assistance for any task.
+- **Autonomous coding agent:** carries a task end to end instead of autocompleting a line.
+- **Multi-file editing:** one request changes many files atomically.
+- **Context management:** controls what the model sees so answers stay relevant.
+- **Specialized modes:** a preset role, instructions and tool permissions so the agent approaches the task correctly.
+- **Customizable settings and per-mode MCP allowlists:** tailor behaviour and tool access to the workflow.
 
-### 📋 Specialized Modes
+Example modes: Architect · Fullstack Developer Master · Cybersecurity Expert.
 
-| Tier                             | Modes                                                                                                |
-| -------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| 🏗️ **Core Engineering**          | Fullstack Developer Master, Backend Developer Pro, Frontend Developer Elite, Microservices Architect |
-| 🧠 **AI & Data**                 | AI Engineer Expert, LLM Architect Elite, SQL Database Expert                                         |
-| 🛡️ **Security & Quality**        | Cybersecurity Expert, Penetration Tester Pro, Code Skeptic                                           |
-| 🎯 **Orchestration & Reasoning** | Agent Organizer Elite, Problem Solving Maestro                                                       |
+<br/>
 
-> **💡 Tip:** Open the mode selector (bottom of the VS Code window) to browse and switch between all available agents.</br>
-> ℹ️ Browse the complete list (✅ pre-loaded vs ⬜ importable) in the [Agent Catalog](custom-modes/AGENT_CATALOG.md).
+---
 
-### How to Use Custom Modes
+## Research
 
-**Switching modes:**
-
-1. Click the **mode selector** at the bottom of VS Code (or press `Ctrl+Shift+P` → "Roo Code: Switch Mode")
-2. Browse the **90 pre-loaded modes** by name
-3. Select the agent that matches your current task
-4. The agent activates with its specialized role definition and toolset
-
-### Full Agent Catalog
-
-Browse all **302 modes** with their slug, category, and pre-load status in the **[Agent Catalog](custom-modes/AGENT_CATALOG.md)**. Each entry shows:
-
-- ✅ **Pre-loaded** — already available in the mode selector
-- ⬜ **Available** — in the submodule, ready to import
-
-### Adding More Modes (the remaining 212)
-
-The custom modes library contains **302 modes** in the canonical catalog. **90 are pre-loaded** in [`.roomodes`](.roomodes); the remaining **212 are available** in the Modes Marketplace and can be added at any time.
-
-**How [`custom-modes/manifest.json`](custom-modes/manifest.json) works:**
-
-- `includeCategories` with `"all"` — includes EVERY agent from that category directory (e.g., `"business-product": "all"` adds all 15 business agents)
-- `includeSlugs` — adds INDIVIDUAL agents by their slug name, regardless of category
-- `excludeSlugs` — removes specific agents from the curated list
-
-Currently **0 categories** are set to `"all"` — all curation is via individual slugs. **90 individual slugs** define the curated set.
-
-**Option 0 — Install from the Mode Marketplace (easiest):**
-
-The quickest way to add new modes is directly from the **Mode Marketplace** inside the extension's webview UI:
-
-1. Click the **Mode Marketplace** button in the mode selector (bottom of the VS Code window) or the marketplace tab
-2. Browse available modes — search by name, filter by tags, or sort by popularity
-3. For single installs — click **Install** on any mode you want to add
-4. For **bulk installs** (v3.75.0+) — switch to the **Modes** tab, select multiple modes with checkboxes, and click **Install N Modes** to install them all at once
-    - A sticky action bar shows the selection count
-    - Choose installation **scope**: global (all projects) or project-only
-    - A progress bar tracks each installation step
-    - A result summary shows per-item success/failure
-5. The mode(s) are immediately available in your mode selector — no reload needed
-
-The marketplace also supports **MCP servers** and includes bundled modes — **302 items** total (the full 302-mode catalog).
-
-**Option A — Add via manifest (recommended for multiple agents):**
-
-1. Open the **[Agent Catalog](custom-modes/AGENT_CATALOG.md)** and find agents marked ⬜ Available
-2. Note their `slug` (e.g., `seo-strategist`, `game-developer`)
-3. Open [`custom-modes/manifest.json`](custom-modes/manifest.json) and add the slug(s) to `"includeSlugs"`
-4. Run:
-    ```bash
-    pnpm run sync:custom-modes
-    ```
-5. Reload VS Code window
-
-**Option B — Add an entire category:**
-Check the **[Agent Catalog](custom-modes/AGENT_CATALOG.md)** to see which categories have many agents you want, then in [`custom-modes/manifest.json`](custom-modes/manifest.json) set that category to `"all"`:
-
-```json
-{
-	"includeCategories": {
-		"specialized-domains": "all",
-		"meta-orchestration": "all"
-	}
-}
-```
-
-Then run `pnpm run sync:custom-modes`.
-
-**Option C — Add one mode directly to `.roomodes`:**
-Copy the mode YAML content from its file in [`custom-modes/custom_modes.d/`](custom-modes/custom_modes.d/), paste it into [`.roomodes`](.roomodes) under the `customModes:` array (keeping only `slug`, `name`, `roleDefinition`, `customInstructions`, `groups` fields), then reload VS Code.
+- "Does a mode line's wording, or its position, decide what an agent picks?" (GitHub Discussions research report)
+- "The day our ruler wobbled" (GitHub Discussions research report)
+- Zenodo preprint DOI [10.5281/zenodo.25003582](https://doi.org/10.5281/zenodo.25003582)
+- Zenodo dataset DOI [10.5281/zenodo.24932883](https://doi.org/10.5281/zenodo.24932883)
 
 <br/>
 
@@ -221,7 +136,7 @@ code --install-extension roo-plus-<version>.vsix
 git clone https://github.com/xavier-arosemena/roo-plus.git
 cd roo-plus
 
-# Initialize submodules (includes the 302-mode custom modes library)
+# Initialize submodules (includes the custom modes library)
 git submodule update --init --recursive
 
 # Install dependencies
@@ -264,8 +179,8 @@ Full attribution — every bundled binary, the DCG licence text (MIT with the Op
 
 ```
 roo-plus/
-├── .roomodes                # 90 custom modes (auto-generated)
-├── custom-modes/            # Git submodule: 302-mode library
+├── .roomodes                # custom modes (auto-generated)
+├── custom-modes/            # Git submodule: custom modes library
 │   ├── custom_modes.d/      # Canonical mode YAML files by category
 │   ├── manifest.json        # Curation manifest
 │   └── README-ROO-PLUS.md   # Submodule documentation
@@ -300,7 +215,7 @@ git merge upstream/main
 
 ### From Custom Modes Upstream
 
-The **90 custom modes** pre-loaded with Roo+ are sourced from the [**Custom-Modes-Roo-Code**](https://github.com/jtgsystems/Custom-Modes-Roo-Code) repository by [**jtgsystems**](https://github.com/jtgsystems). A huge thank you to the original author for curating and maintaining this comprehensive agent library — this project would not exist without that foundation.
+The curated custom modes pre-loaded with Roo+ are sourced from the [**Custom-Modes-Roo-Code**](https://github.com/jtgsystems/Custom-Modes-Roo-Code) repository by [**jtgsystems**](https://github.com/jtgsystems). A huge thank you to the original author for curating and maintaining this comprehensive agent library — this project would not exist without that foundation.
 
 > **📌 Attribution**: [`github.com/jtgsystems/Custom-Modes-Roo-Code`](https://github.com/jtgsystems/Custom-Modes-Roo-Code)
 

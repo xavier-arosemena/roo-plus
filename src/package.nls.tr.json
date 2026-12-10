@@ -1,6 +1,6 @@
 {
 	"extension.displayName": "Roo+",
-	"extension.description": "Roo Plus: local-first, bring-your-own-model, ajan tabanlı IDE eklentisi; AI harcamalarını okunur, bilgini taşınabilir kılar — bulut yok, lock-in yok, sessiz gerileme yok — özenle seçilmiş 302 modluk bir katalogla desteklenir.",
+	"extension.description": "Sahip olduğunuz ajan tabanlı kodlama asistanı. Açık kaynak, local-first, kendi modelinizi getirin.",
 	"command.newTask.title": "Yeni Görev",
 	"command.explainCode.title": "Kodu Açıkla",
 	"command.fixCode.title": "Kodu Düzelt",

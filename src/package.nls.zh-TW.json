@@ -1,6 +1,6 @@
 {
 	"extension.displayName": "Roo+",
-	"extension.description": "Roo Plus：local-first、bring-your-own-model 的代理式 IDE 擴充功能，讓你的 AI 支出清楚可見、知識可攜 — 無雲端、無鎖定、無無聲回歸 — 由精選的 302 個模式目錄驅動。",
+	"extension.description": "屬於你的代理式程式設計助手。開源、本地優先、自帶模型。",
 	"command.newTask.title": "新建任務",
 	"command.explainCode.title": "解釋程式碼",
 	"command.fixCode.title": "修復程式碼",

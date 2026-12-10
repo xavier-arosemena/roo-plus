@@ -25,11 +25,15 @@
   </a>
 </p>
 
-Roo+ is een **fork van Zoo Code**: een AI-ontwikkelassistent met **90 vooraf geladen aangepaste modi** uit een catalogus van **301 modi**, plus **MCP-ondersteuning** en **meer dan 25 providers**.
+**De agentic coding-assistent die je bezit**
+
+Open source en local-first: neem je eigen model mee, zie wat elke taak kost en houd je code op je eigen machine.
+
+Roo+ is een open-source (Apache-2.0) agentic coding-extensie voor VS Code, VSCodium en andere Open VSX-editors. Hij is gratis, zonder account en zonder telemetrie. Je gebruikt je eigen API-sleutel of draait een volledig lokaal model via Ollama, zodat je prompts en bestanden alleen naar de provider gaan die jij kiest.
 
 ## Installatie
 
-1. Open **VS Code** of **VS Codium**.
+1. Open **VS Code** of **VSCodium**.
 2. Ga naar **Extensies** (`Ctrl+Shift+X` / `Cmd+Shift+X`).
 3. Zoek naar **"Roo+"**.
 4. Klik op **Installeren**.
@@ -42,19 +46,17 @@ Of installeer het rechtstreeks vanaf de opdrachtregel:
 # Open VSX
 ovsx install xavier-arosemena/roo-plus
 
-# GitHub-release: download eerst het .vsix-bestand
+# GitHub-release: download eerst de .vsix
 code --install-extension roo-plus-<version>.vsix
 ```
 
-Of bouw het vanuit de broncode door de sectie [Snel aan de slag](../../README.md#quick-start) van de Engelse README te volgen.
-
 ## Bronnen
 
-- **[Volledige README (Engels)](../../README.md)** — Volledige documentatie van Roo+.
-- **[Bijdragen](./CONTRIBUTING.md)** — Handleiding om aan het project bij te dragen.
-- **[GitHub Issues](https://github.com/xavier-arosemena/roo-plus/issues)** — Meld bugs en volg de ontwikkeling.
-- **[GitHub Discussions](https://github.com/xavier-arosemena/roo-plus/discussions)** — Deel ideeën en neem deel aan de community.
+- **[Volledige README (Engels)](../../README.md)**: Volledige documentatie van Roo+.
+- **[Bijdragen](./CONTRIBUTING.md)**: Gids om bij te dragen aan het project.
+- **[GitHub-issues](https://github.com/xavier-arosemena/roo-plus/issues)**: Meld bugs en volg de ontwikkeling.
+- **[GitHub-discussies](https://github.com/xavier-arosemena/roo-plus/discussions)**: Deel ideeën en doe mee met de community.
 
 ---
 
-**Veel plezier met Roo+!** Heb je vragen of ideeën voor functies, open dan een [issue](https://github.com/xavier-arosemena/roo-plus/issues) of start een [discussie](https://github.com/xavier-arosemena/roo-plus/discussions).
+**Veel plezier met Roo+!** Als je vragen of ideeën voor functies hebt, open een [issue](https://github.com/xavier-arosemena/roo-plus/issues) of start een [discussie](https://github.com/xavier-arosemena/roo-plus/discussions).

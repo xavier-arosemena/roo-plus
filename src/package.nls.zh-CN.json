@@ -1,6 +1,6 @@
 {
 	"extension.displayName": "Roo+",
-	"extension.description": "Roo Plus：local-first、bring-your-own-model 的智能体 IDE 扩展，让你的 AI 支出清晰可见、知识可迁移 — 无云端、无锁定、无静默回归 — 由精选的 302 个模式目录驱动。",
+	"extension.description": "属于你的智能体编程助手。开源、本地优先、自带模型。",
 	"command.newTask.title": "新建任务",
 	"command.explainCode.title": "解释代码",
 	"command.fixCode.title": "修复代码",

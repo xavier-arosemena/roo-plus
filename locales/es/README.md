@@ -25,7 +25,11 @@
   </a>
 </p>
 
-Roo+ es un **fork de Zoo Code**: un asistente de desarrollo con IA con **90 modos personalizados precargados** de un catálogo de **301 modos**, además de soporte para **MCP** y **más de 25 proveedores**.
+**El asistente de codificación agéntica que te pertenece**
+
+De código abierto y local-first: trae tu propio modelo, ve cuánto cuesta cada tarea y mantén tu código en tu máquina.
+
+Roo+ es una extensión de código abierto (Apache-2.0) para VS Code, VSCodium y otros editores de Open VSX. Es gratuita, sin cuenta y sin telemetría. Usa tu propia clave de API o ejecuta un modelo totalmente local con Ollama, así que tus prompts y archivos solo van al proveedor que elijas.
 
 ## Instalación
 
@@ -46,14 +50,12 @@ ovsx install xavier-arosemena/roo-plus
 code --install-extension roo-plus-<version>.vsix
 ```
 
-O compílalo desde el código fuente siguiendo la sección [Guía de inicio rápido](../../README.md#quick-start) del README en inglés.
-
 ## Recursos
 
-- **[README completo (inglés)](../../README.md)** — Documentación completa de Roo+.
-- **[Cómo contribuir](./CONTRIBUTING.md)** — Guía para contribuir al proyecto.
-- **[Incidencias de GitHub](https://github.com/xavier-arosemena/roo-plus/issues)** — Reporta errores y sigue el desarrollo.
-- **[Debates de GitHub](https://github.com/xavier-arosemena/roo-plus/discussions)** — Comparte ideas y participa en la comunidad.
+- **[README completo (inglés)](../../README.md)**: Documentación completa de Roo+.
+- **[Cómo contribuir](./CONTRIBUTING.md)**: Guía para contribuir al proyecto.
+- **[Incidencias de GitHub](https://github.com/xavier-arosemena/roo-plus/issues)**: Reporta errores y sigue el desarrollo.
+- **[Debates de GitHub](https://github.com/xavier-arosemena/roo-plus/discussions)**: Comparte ideas y participa en la comunidad.
 
 ---
 

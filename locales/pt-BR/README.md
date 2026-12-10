@@ -25,16 +25,20 @@
   </a>
 </p>
 
-O Roo+ é um **fork do Zoo Code**: um assistente de desenvolvimento com IA com **90 modos personalizados pré-carregados** de um catálogo de **301 modos**, além de suporte a **MCP** e **mais de 25 provedores**.
+**O assistente de codificação agêntica que é seu**
+
+Código aberto e local-first: traga seu próprio modelo, veja quanto custa cada tarefa e mantenha seu código na sua máquina.
+
+Roo+ é uma extensão de codificação agêntica de código aberto (Apache-2.0) para VS Code, VSCodium e outros editores Open VSX. É gratuita, sem conta e sem telemetria. Você usa sua própria chave de API ou executa um modelo totalmente local via Ollama, de modo que seus prompts e arquivos vão apenas para o provedor que você escolher.
 
 ## Instalação
 
-1. Abra o **VS Code** ou o **VS Codium**.
-2. Vá em **Extensões** (`Ctrl+Shift+X` / `Cmd+Shift+X`).
+1. Abra o **VS Code** ou o **VSCodium**.
+2. Vá até **Extensões** (`Ctrl+Shift+X` / `Cmd+Shift+X`).
 3. Pesquise por **"Roo+"**.
 4. Clique em **Instalar**.
 
-O Roo+ não é mais distribuído pelo VS Code Marketplace; instale-o pelo Open VSX ou por uma release do GitHub.
+Roo+ não é mais distribuído pelo VS Code Marketplace; instale-o a partir do Open VSX ou de uma versão do GitHub.
 
 Ou instale diretamente pela linha de comando:
 
@@ -42,19 +46,17 @@ Ou instale diretamente pela linha de comando:
 # Open VSX
 ovsx install xavier-arosemena/roo-plus
 
-# Release do GitHub: baixe o .vsix primeiro
+# Versão do GitHub: baixe primeiro o .vsix
 code --install-extension roo-plus-<version>.vsix
 ```
 
-Ou compile a partir do código-fonte seguindo a seção [Guia de início rápido](../../README.md#quick-start) do README em inglês.
-
 ## Recursos
 
-- **[README completo (inglês)](../../README.md)** — Documentação completa do Roo+.
-- **[Como contribuir](./CONTRIBUTING.md)** — Guia para contribuir com o projeto.
-- **[Issues do GitHub](https://github.com/xavier-arosemena/roo-plus/issues)** — Reporte bugs e acompanhe o desenvolvimento.
-- **[Discussões do GitHub](https://github.com/xavier-arosemena/roo-plus/discussions)** — Compartilhe ideias e participe da comunidade.
+- **[README completo (inglês)](../../README.md)**: Documentação completa do Roo+.
+- **[Como contribuir](./CONTRIBUTING.md)**: Guia para contribuir com o projeto.
+- **[Issues do GitHub](https://github.com/xavier-arosemena/roo-plus/issues)**: Relate bugs e acompanhe o desenvolvimento.
+- **[Discussões do GitHub](https://github.com/xavier-arosemena/roo-plus/discussions)**: Compartilhe ideias e participe da comunidade.
 
 ---
 
-**Aproveite o Roo+!** Se tiver dúvidas ou ideias de recursos, abra uma [issue](https://github.com/xavier-arosemena/roo-plus/issues) ou inicie uma [discussão](https://github.com/xavier-arosemena/roo-plus/discussions).
+**Aproveite o Roo+!** Se você tiver dúvidas ou ideias de recursos, abra uma [issue](https://github.com/xavier-arosemena/roo-plus/issues) ou inicie uma [discussão](https://github.com/xavier-arosemena/roo-plus/discussions).

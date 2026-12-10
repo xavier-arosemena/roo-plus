@@ -1,6 +1,6 @@
 {
 	"extension.displayName": "Roo+",
-	"extension.description": "Roo Plus: ローカルファーストで bring-your-own-model なエージェント型 IDE 拡張機能。AI 支出を見える化し、あなたの知識をポータブルにします — クラウドなし、ロックインなし、静かなリグレッションなし — 厳選された 302 モードのカタログを搭載。",
+	"extension.description": "あなたが所有するエージェント型コーディングアシスタント。オープンソース、ローカルファースト、自分のモデルを持ち込み。",
 	"views.contextMenu.label": "Roo+",
 	"views.terminalMenu.label": "Roo+",
 	"views.activitybar.title": "Roo+",

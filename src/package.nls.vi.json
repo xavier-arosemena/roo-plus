@@ -1,6 +1,6 @@
 {
 	"extension.displayName": "Roo+",
-	"extension.description": "Roo Plus: tiện ích IDE tác tử theo hướng local-first, bring-your-own-model, giúp chi tiêu AI của bạn minh bạch và kiến thức của bạn có thể mang theo — không cloud, không lock-in, không có hồi quy âm thầm — vận hành bởi danh mục 302 chế độ được tuyển chọn.",
+	"extension.description": "Trợ lý lập trình dạng tác tử mà bạn sở hữu. Mã nguồn mở, local-first, mang theo mô hình của riêng bạn.",
 	"command.newTask.title": "Tác Vụ Mới",
 	"command.explainCode.title": "Giải Thích Mã",
 	"command.fixCode.title": "Sửa Mã",

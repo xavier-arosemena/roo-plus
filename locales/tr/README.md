@@ -25,18 +25,22 @@
   </a>
 </p>
 
-Roo+, **Zoo Code'un bir fork'udur**: **301 modluk katalogdan 90 önceden yüklenmiş özel moda**, **MCP desteğine** ve **25'ten fazla sağlayıcıya** sahip bir yapay zekâ geliştirme asistanıdır.
+**Sahip olduğunuz ajan tabanlı kodlama asistanı**
+
+Açık kaynak ve local-first: kendi modelinizi getirin, her görevin maliyetini görün ve kodunuzu kendi makinenizde tutun.
+
+Roo+; VS Code, VSCodium ve diğer Open VSX editörleri için açık kaynaklı (Apache-2.0) bir ajan tabanlı kodlama uzantısıdır. Ücretsizdir; hesap ve telemetri yoktur. Kendi API anahtarınızı getirir veya Ollama ile tamamen yerel bir model çalıştırırsınız, böylece istemleriniz ve dosyalarınız yalnızca seçtiğiniz sağlayıcıya gider.
 
 ## Kurulum
 
-1. **VS Code** veya **VS Codium**'u açın.
-2. **Uzantılar** bölümüne gidin (`Ctrl+Shift+X` / `Cmd+Shift+X`).
-3. **"Roo+"** ifadesini arayın.
-4. **Yükle** düğmesine tıklayın.
+1. **VS Code** veya **VSCodium**'u açın.
+2. **Uzantılar** (`Ctrl+Shift+X` / `Cmd+Shift+X`) bölümüne gidin.
+3. **"Roo+"** araması yapın.
+4. **Yükle**'ye tıklayın.
 
-Roo+ artık VS Code Marketplace üzerinden dağıtılmıyor; Open VSX'ten veya bir GitHub sürümünden yükleyin.
+Roo+ artık VS Code Marketplace üzerinden dağıtılmıyor; Open VSX veya bir GitHub sürümünden yükleyin.
 
-Veya komut satırından doğrudan kurun:
+Ya da doğrudan komut satırından yükleyin:
 
 ```bash
 # Open VSX
@@ -46,15 +50,13 @@ ovsx install xavier-arosemena/roo-plus
 code --install-extension roo-plus-<version>.vsix
 ```
 
-Veya İngilizce README'deki [Hızlı Başlangıç](../../README.md#quick-start) bölümünü izleyerek kaynak koddan derleyin.
-
 ## Kaynaklar
 
-- **[Tam README (İngilizce)](../../README.md)** — Roo+'ın tam belgeleri.
-- **[Nasıl katkıda bulunulur](./CONTRIBUTING.md)** — Projeye katkıda bulunma rehberi.
-- **[GitHub Sorunları](https://github.com/xavier-arosemena/roo-plus/issues)** — Hataları bildirin ve geliştirmeyi takip edin.
-- **[GitHub Tartışmaları](https://github.com/xavier-arosemena/roo-plus/discussions)** — Fikirlerinizi paylaşın ve topluluğa katılın.
+- **[Tam README (İngilizce)](../../README.md)**: Roo+ için tam belgeler.
+- **[Nasıl katkıda bulunulur](./CONTRIBUTING.md)**: Projeye katkı rehberi.
+- **[GitHub Sorunları](https://github.com/xavier-arosemena/roo-plus/issues)**: Hata bildirin ve gelişmeleri takip edin.
+- **[GitHub Tartışmaları](https://github.com/xavier-arosemena/roo-plus/discussions)**: Fikir paylaşın ve topluluğa katılın.
 
 ---
 
-**Roo+'ın keyfini çıkarın!** Sorularınız veya özellik fikirleriniz varsa bir [sorun](https://github.com/xavier-arosemena/roo-plus/issues) açın veya bir [tartışma](https://github.com/xavier-arosemena/roo-plus/discussions) başlatın.
+**Roo+ keyfini çıkarın!** Sorularınız veya özellik fikirleriniz varsa bir [sorun](https://github.com/xavier-arosemena/roo-plus/issues) açın veya bir [tartışma](https://github.com/xavier-arosemena/roo-plus/discussions) başlatın.

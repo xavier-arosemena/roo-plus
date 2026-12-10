@@ -25,7 +25,11 @@
   </a>
 </p>
 
-Roo+ és un **fork de Zoo Code**: un assistent de desenvolupament amb IA amb **90 modes personalitzats preinstal·lats** d'un catàleg de **301 modes**, a més de suport per a **MCP** i **més de 25 proveïdors**.
+**L'assistent de codificació agèntica que és teu**
+
+De codi obert i local-first: porta el teu propi model, mira quant costa cada tasca i mantén el teu codi a la teva màquina.
+
+Roo+ és una extensió de codi obert (Apache-2.0) per a VS Code, VSCodium i altres editors d'Open VSX. És gratuïta, sense compte i sense telemetria. Fes servir la teva pròpia clau d'API o executa un model totalment local amb Ollama, així que els teus prompts i fitxers només van al proveïdor que triïs.
 
 ## Instal·lació
 
@@ -34,26 +38,24 @@ Roo+ és un **fork de Zoo Code**: un assistent de desenvolupament amb IA amb **9
 3. Cerca **"Roo+"**.
 4. Fes clic a **Instal·la**.
 
-Roo+ ja no es distribueix a través del VS Code Marketplace; instal·la'l des d'Open VSX o des d'una versió publicada a GitHub.
+Roo+ ja no es distribueix a través del VS Code Marketplace; instal·la'l des d'Open VSX o des d'una versió de GitHub.
 
-O instal·la'l directament des de la línia d'ordres:
+O instal·la'l directament des de la línia de comandes:
 
 ```bash
 # Open VSX
 ovsx install xavier-arosemena/roo-plus
 
-# Versió de GitHub: baixa primer el .vsix
+# Versió de GitHub: descarrega primer el .vsix
 code --install-extension roo-plus-<version>.vsix
 ```
 
-O compila'l des del codi font seguint la secció [Guia d'inici ràpid](../../README.md#quick-start) del README en anglès.
-
 ## Recursos
 
-- **[README complet (anglès)](../../README.md)** — Documentació completa de Roo+.
-- **[Com contribuir](./CONTRIBUTING.md)** — Guia per contribuir al projecte.
-- **[Incidències de GitHub](https://github.com/xavier-arosemena/roo-plus/issues)** — Informa d'errors i segueix el desenvolupament.
-- **[Debats de GitHub](https://github.com/xavier-arosemena/roo-plus/discussions)** — Comparteix idees i participa en la comunitat.
+- **[README complet (anglès)](../../README.md)**: Documentació completa de Roo+.
+- **[Com contribuir](./CONTRIBUTING.md)**: Guia per contribuir al projecte.
+- **[Incidències de GitHub](https://github.com/xavier-arosemena/roo-plus/issues)**: Reporta errors i segueix el desenvolupament.
+- **[Debats de GitHub](https://github.com/xavier-arosemena/roo-plus/discussions)**: Comparteix idees i participa en la comunitat.
 
 ---
 
