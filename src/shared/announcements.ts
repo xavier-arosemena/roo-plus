@@ -23,13 +23,13 @@ export const Announcements: Record<string, ReleaseAnnouncement> = {
 	"3.89.0": {
 		version: "3.89.0",
 		highlights: [
+			"📝 Listings refreshed: the README, Open VSX description and locale pages now share the website message, with mode counts and version numbers removed from promotional copy",
 			"🔁 Codebase indexing recovers cleanly after an error — the file watcher is disposed before recovery rebuilds services, so a failed batch no longer keeps running against a stale watcher (#2329)",
 			"🩺 Codebase indexing stops thrashing on a broken embedder — after three consecutive failed embedding batches the file watcher trips a circuit breaker, stops accepting file events and reports the failure instead of retrying indefinitely (#2329)",
 			"🛡️ Command and skill frontmatter hardened — a crafted `SKILL.md` or slash-command header can no longer execute code; every frontmatter read now goes through one safe boundary that the test suite enforces for the whole source tree (#2456, #2420)",
 			"🖥️ Terminal-escape injection closed in the CLI — ask prompts escape untrusted text instead of printing it raw (#2473)",
-			"🤖 More models, fewer surprises — six vscode-lm Copilot entries, nanogpt keeps its optional tool parameters, and images with unsupported MIME types are rejected instead of sent to the model (#2032, #1590, #1961)",
 		],
-		contentHash: "0ea8243af5cbd9d2",
+		contentHash: "53bc01de07f56bd0",
 	},
 }
 
