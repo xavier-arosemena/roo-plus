@@ -1,6 +1,6 @@
 {
 	"extension.displayName": "Roo+",
-	"extension.description": "属于你的智能体编程助手。开源、本地优先、自带模型。",
+	"extension.description": "Roo Plus 是一款开源的智能体编程助手：local-first、bring-your-own-key、无遥测。",
 	"command.newTask.title": "新建任务",
 	"command.explainCode.title": "解释代码",
 	"command.fixCode.title": "修复代码",

@@ -1,6 +1,6 @@
 {
 	"extension.displayName": "Roo+",
-	"extension.description": "आपका अपना एजेंटिक कोडिंग सहायक। ओपन-सोर्स, लोकल-फर्स्ट, अपना मॉडल लाएँ।",
+	"extension.description": "Roo Plus एक ओपन-सोर्स एजेंटिक कोडिंग सहायक है: local-first, bring-your-own-key, बिना टेलीमेट्री।",
 	"command.newTask.title": "नया कार्य",
 	"command.explainCode.title": "कोड समझाएं",
 	"command.fixCode.title": "कोड ठीक करें",

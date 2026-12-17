@@ -1,6 +1,6 @@
 {
 	"extension.displayName": "Roo+",
-	"extension.description": "O assistente de codificação agêntica que é seu. Código aberto, local-first, traga seu próprio modelo.",
+	"extension.description": "Roo Plus é um assistente de codificação agêntica de código aberto: local-first, bring-your-own-key, sem telemetria.",
 	"command.newTask.title": "Nova Tarefa",
 	"command.explainCode.title": "Explicar Código",
 	"command.fixCode.title": "Corrigir Código",

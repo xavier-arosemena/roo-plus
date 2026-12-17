@@ -1,6 +1,6 @@
 {
 	"extension.displayName": "Roo+",
-	"extension.description": "L'assistant de codage agentique qui vous appartient. Open source, local-first, apportez votre propre modèle.",
+	"extension.description": "Roo Plus est un assistant de codage agentique open source : local-first, bring-your-own-key, sans télémétrie.",
 	"command.newTask.title": "Nouvelle Tâche",
 	"command.explainCode.title": "Expliquer le Code",
 	"command.fixCode.title": "Corriger le Code",

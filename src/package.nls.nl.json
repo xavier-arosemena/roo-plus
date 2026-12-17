@@ -1,6 +1,6 @@
 {
 	"extension.displayName": "Roo+",
-	"extension.description": "De agentic coding-assistent die je bezit. Open source, local-first, neem je eigen model mee.",
+	"extension.description": "Roo Plus is een open-source agentic coding-assistent: local-first, bring-your-own-key, zonder telemetrie.",
 	"views.contextMenu.label": "Roo+",
 	"views.terminalMenu.label": "Roo+",
 	"views.activitybar.title": "Roo+",
