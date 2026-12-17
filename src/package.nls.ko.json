@@ -1,6 +1,6 @@
 {
 	"extension.displayName": "Roo+",
-	"extension.description": "당신이 소유한 에이전트형 코딩 어시스턴트. 오픈 소스, 로컬 우선, 자신의 모델을 가져오세요.",
+	"extension.description": "Roo Plus는 오픈 소스 에이전트형 코딩 어시스턴트입니다: local-first, bring-your-own-key, 텔레메트리 없음.",
 	"command.newTask.title": "새 작업",
 	"command.explainCode.title": "코드 설명",
 	"command.fixCode.title": "코드 수정",

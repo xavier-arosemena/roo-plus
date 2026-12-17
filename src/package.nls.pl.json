@@ -1,6 +1,6 @@
 {
 	"extension.displayName": "Roo+",
-	"extension.description": "Asystent programowania agentowego, który należy do Ciebie. Open source, local-first, przynieś własny model.",
+	"extension.description": "Roo Plus to asystent programowania agentowego typu open source: local-first, bring-your-own-key, bez telemetrii.",
 	"command.newTask.title": "Nowe Zadanie",
 	"command.explainCode.title": "Wyjaśnij Kod",
 	"command.fixCode.title": "Napraw Kod",

@@ -38,11 +38,9 @@
 
 # Roo+
 
-**The agentic coding assistant you own.**
+Roo Plus is an open-source agentic coding assistant: local-first, bring-your-own-key, no-telemetry.
 
-Open-source and local-first: bring your own model, see what every task costs, and keep your code on your machine.
-
-Roo+ is an open-source (Apache-2.0) agentic coding extension for VS Code, VSCodium and other Open VSX editors. It is free, with no account and no telemetry. You bring your own API key, or run a fully local model through Ollama, so your prompts and files go only to the provider you choose.
+It is a coding extension for VS Code, VSCodium and other Open VSX editors. It is free, with no account and no telemetry. You bring your own API key, or run a fully local model through Ollama.
 
 Why Roo+:
 

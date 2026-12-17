@@ -1,6 +1,6 @@
 {
 	"extension.displayName": "Roo+",
-	"extension.description": "L'assistent de codificació agèntica que és teu. Codi obert, local-first, porta el teu propi model.",
+	"extension.description": "Roo Plus és un assistent de codificació agèntica de codi obert: local-first, bring-your-own-key, sense telemetria.",
 	"command.newTask.title": "Nova Tasca",
 	"command.explainCode.title": "Explicar Codi",
 	"command.fixCode.title": "Corregir Codi",
