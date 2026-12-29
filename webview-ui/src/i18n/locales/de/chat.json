@@ -133,9 +133,9 @@
 	"scrollToBottom": "Zum Chat-Ende scrollen",
 	"scrollToLatestCheckpoint": "Zum vorherigen Checkpoint scrollen",
 	"loadEarlierMessages": "Ältere Nachrichten laden",
-	"about": "Die lokale, bring-your-own-model Agentic-IDE-Erweiterung — <br/>Kenne deine Kosten, vertraue deinem Cache, behalte dein Wissen.",
+	"about": "Open-Source-Agentic-Coding-Assistent: local-first, bring-your-own-key, keine Telemetrie.",
 	"support": {
-		"merch": "Roo+ Merch",
+		"merch": "Unterstütze Roo+: Merch kaufen",
 		"merchBlurb": "Hält das Repo wach.",
 		"reportIssue": "Fehler melden oder Feature anfragen",
 		"discussions": "An den Diskussionen teilnehmen",
@@ -370,8 +370,8 @@
 	},
 	"announcement": {
 		"title": "Roo+ {{version}} veröffentlicht",
-		"marketing": "Noch keine Geschenkidee? Roo+ Merch: für den agentischen Entwickler in deinem Leben. <merchLink>Zum Shop</merchLink>",
-		"support": "Bitte unterstütze Roo+ auf <githubLink>GitHub</githubLink>, <marketplaceLink>Visual Studio</marketplaceLink> und im <openVsxLink>Open VSX Registry</openVsxLink>.",
+		"marketing": "Gib unserem <githubLink>GitHub-Repo</githubLink> gerne einen Stern",
+		"support": "Bitte unterstütze Roo+ auf <githubLink>GitHub</githubLink> und im <openVsxLink>Open VSX Registry</openVsxLink>.",
 		"release": {
 			"heading": "Was ist neu:",
 			"lines": {

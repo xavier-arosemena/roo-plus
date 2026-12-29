@@ -133,9 +133,9 @@
 	"scrollToBottom": "채팅 하단으로 스크롤",
 	"scrollToLatestCheckpoint": "이전 체크포인트로 스크롤",
 	"loadEarlierMessages": "이전 메시지 불러오기",
-	"about": "로컬 우선, bring-your-own-model 에이전틱 IDE 확장 프로그램 — <br/>비용을 알고, 캐시를 신뢰하고, 지식을 지키세요.",
+	"about": "오픈소스 에이전틱 코딩 어시스턴트: 로컬 우선, 직접 키 가져오기, 텔레메트리 없음.",
 	"support": {
-		"merch": "Roo+ 굿즈",
+		"merch": "Roo+ 후원: 굿즈 구매",
 		"merchBlurb": "레포를 깨어 있게 유지해요.",
 		"reportIssue": "버그 신고 또는 기능 요청",
 		"discussions": "토론에 참여하기",
@@ -370,8 +370,8 @@
 	},
 	"announcement": {
 		"title": "Roo+ {{version}} 출시",
-		"marketing": "선물 고민 중이라면? Roo+ 굿즈를, 당신 인생의 에이전틱 개발자에게. <merchLink>상점 보기</merchLink>",
-		"support": "<githubLink>GitHub</githubLink>, <marketplaceLink>Visual Studio</marketplaceLink>, <openVsxLink>Open VSX Registry</openVsxLink>에서 Roo+를 응원해 주세요.",
+		"marketing": "저희 <githubLink>GitHub 저장소</githubLink>에 별을 눌러 주시면 감사하겠습니다",
+		"support": "<githubLink>GitHub</githubLink>, <openVsxLink>Open VSX Registry</openVsxLink>에서 Roo+를 응원해 주세요.",
 		"release": {
 			"heading": "새로운 기능:",
 			"lines": {

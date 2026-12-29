@@ -133,9 +133,9 @@
 	"scrollToBottom": "Przewiń do dołu czatu",
 	"scrollToLatestCheckpoint": "Przewiń do poprzedniego punktu kontrolnego",
 	"loadEarlierMessages": "Wczytaj wcześniejsze wiadomości",
-	"about": "Lokalne, bring-your-own-model agentowe rozszerzenie IDE — <br/>Poznaj swoje koszty, ufaj cache'owi, zachowaj swoją wiedzę.",
+	"about": "Otwartoźródłowy agentowy asystent kodowania: local-first, przynieś własny klucz, bez telemetrii.",
 	"support": {
-		"merch": "Merch Roo+",
+		"merch": "Wesprzyj Roo+: kup merch",
 		"merchBlurb": "Utrzymuje repo przy życiu.",
 		"reportIssue": "Zgłoś błąd lub zaproponuj funkcję",
 		"discussions": "Dołącz do dyskusji",
@@ -370,8 +370,8 @@
 	},
 	"announcement": {
 		"title": "Roo+ {{version}} wydany",
-		"marketing": "Brak pomysłu na prezent? Merch Roo+: dla agentowego dewelopera w twoim życiu. <merchLink>Zobacz sklep</merchLink>",
-		"support": "Wesprzyj Roo+ na <githubLink>GitHub</githubLink>, <marketplaceLink>Visual Studio</marketplaceLink> i w <openVsxLink>Open VSX Registry</openVsxLink>.",
+		"marketing": "Rozważ dodanie gwiazdki do naszego <githubLink>repozytorium GitHub</githubLink>",
+		"support": "Wesprzyj Roo+ na <githubLink>GitHub</githubLink> i w <openVsxLink>Open VSX Registry</openVsxLink>.",
 		"release": {
 			"heading": "Co nowego:",
 			"lines": {

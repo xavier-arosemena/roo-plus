@@ -133,9 +133,9 @@
 	"scrollToBottom": "チャットの最下部にスクロール",
 	"scrollToLatestCheckpoint": "前のチェックポイントまでスクロール",
 	"loadEarlierMessages": "以前のメッセージを読み込む",
-	"about": "ローカルファースト、bring-your-own-model のエージェンティック IDE 拡張機能 — <br/>コストを把握し、キャッシュを信頼し、ナレッジを守りましょう。",
+	"about": "オープンソースのエージェント型コーディングアシスタント：ローカルファースト、自分のキーを持ち込み、テレメトリなし。",
 	"support": {
-		"merch": "Roo+ グッズ",
+		"merch": "Roo+ を応援：グッズを購入",
 		"merchBlurb": "リポジトリを眠らせない。",
 		"reportIssue": "バグを報告するか機能をリクエスト",
 		"discussions": "ディスカッションに参加",
@@ -370,8 +370,8 @@
 	},
 	"announcement": {
 		"title": "Roo+ {{version}} リリース",
-		"marketing": "贈り物に迷ったら？Roo+ のグッズを、あなたの人生のエージェント開発者へ。<merchLink>ショップを見る</merchLink>",
-		"support": "<githubLink>GitHub</githubLink>、<marketplaceLink>Visual Studio</marketplaceLink>、<openVsxLink>Open VSX Registry</openVsxLink>で Roo+ を応援してください。",
+		"marketing": "私たちの <githubLink>GitHub リポジトリ</githubLink> にスターを付けていただけると嬉しいです",
+		"support": "<githubLink>GitHub</githubLink>、<openVsxLink>Open VSX Registry</openVsxLink>で Roo+ を応援してください。",
 		"release": {
 			"heading": "新機能:",
 			"lines": {

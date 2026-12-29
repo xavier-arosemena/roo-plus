@@ -2,7 +2,7 @@ import { memo, type ReactNode, useState } from "react"
 import { Trans } from "react-i18next"
 import { FaStar } from "react-icons/fa"
 import { SiGithub } from "react-icons/si"
-import { GoLinkExternal, GoPackage } from "react-icons/go"
+import { GoLinkExternal } from "react-icons/go"
 import { VSCodeLink } from "@vscode/webview-ui-toolkit/react"
 
 import { Package } from "@roo/package"
@@ -38,7 +38,7 @@ interface AnnouncementProps {
  *
  * The MARKETING slot (`chat:announcement.marketing`) sits ABOVE the "What's
  * New" heading, is translatable, and may embed links (it carries a
- * `<merchLink>` token today). It is intentionally not a changelog bullet:
+ * `<githubLink>` token today). It is intentionally not a changelog bullet:
  * rewriting marketing copy must not require a release, and it must not consume
  * a highlight slot or leak into the GitHub release notes.
  *
@@ -81,7 +81,9 @@ const Announcement = ({ hideAnnouncement }: AnnouncementProps) => {
 			}}>
 			<DialogContent>
 				<DialogHeader>
-					<DialogTitle>{t("chat:announcement.title", { version: Package.version })}</DialogTitle>
+					<DialogTitle className="text-[length:calc(var(--vscode-font-size)*1.1+2pt)]">
+						{t("chat:announcement.title", { version: Package.version })}
+					</DialogTitle>
 				</DialogHeader>
 				<div>
 					<div className="mb-4">
@@ -89,7 +91,7 @@ const Announcement = ({ hideAnnouncement }: AnnouncementProps) => {
 						only when the locale actually defines it so a partial rotation can
 						never surface the raw key id. */}
 						{i18n?.exists?.("chat:announcement.marketing") && (
-							<p className="mb-3">
+							<p className="mb-3 text-[length:calc(var(--vscode-font-size)+1pt)]">
 								<Trans
 									i18nKey="chat:announcement.marketing"
 									components={{
@@ -100,7 +102,6 @@ const Announcement = ({ hideAnnouncement }: AnnouncementProps) => {
 											/>
 										),
 										githubLink: <GitHubLink />,
-										merchLink: <MerchLink />,
 									}}
 								/>
 							</p>
@@ -131,11 +132,6 @@ const Announcement = ({ hideAnnouncement }: AnnouncementProps) => {
 								label="Open VSX Registry"
 								href={EXTERNAL_LINKS.OPEN_VSX_REGISTRY}
 							/>
-							<SocialLink
-								icon={<GoPackage className="w-4 h-4" aria-hidden />}
-								label="VS Code Marketplace"
-								href={EXTERNAL_LINKS.MARKETPLACE}
-							/>
 						</div>
 					</div>
 
@@ -144,7 +140,6 @@ const Announcement = ({ hideAnnouncement }: AnnouncementProps) => {
 							i18nKey="chat:announcement.support"
 							components={{
 								githubLink: <GitHubLink />,
-								marketplaceLink: <MarketplaceLink />,
 								openVsxLink: <OpenVSXLink />,
 							}}
 						/>
@@ -179,39 +174,12 @@ const GitHubLink = ({ children }: { children?: ReactNode }) => (
 	</VSCodeLink>
 )
 
-/**
- * Roo+ merch shop link for the rotating marketing slot. A plain `<a href>` (or
- * a raw URL pasted into the copy) cannot open from a VS Code webview, so the
- * click is routed through the host's `openExternal` message.
- */
-const MerchLink = ({ children }: { children?: ReactNode }) => (
-	<VSCodeLink
-		href={EXTERNAL_LINKS.MERCH}
-		onClick={(e) => {
-			e.preventDefault()
-			vscode.postMessage({ type: "openExternal", url: EXTERNAL_LINKS.MERCH })
-		}}>
-		{children}
-	</VSCodeLink>
-)
-
 const OpenVSXLink = ({ children }: { children?: ReactNode }) => (
 	<VSCodeLink
 		href={EXTERNAL_LINKS.OPEN_VSX_REGISTRY}
 		onClick={(e) => {
 			e.preventDefault()
 			vscode.postMessage({ type: "openExternal", url: EXTERNAL_LINKS.OPEN_VSX_REGISTRY })
-		}}>
-		{children}
-	</VSCodeLink>
-)
-
-const MarketplaceLink = ({ children }: { children?: ReactNode }) => (
-	<VSCodeLink
-		href={EXTERNAL_LINKS.MARKETPLACE}
-		onClick={(e) => {
-			e.preventDefault()
-			vscode.postMessage({ type: "openExternal", url: EXTERNAL_LINKS.MARKETPLACE })
 		}}>
 		{children}
 	</VSCodeLink>

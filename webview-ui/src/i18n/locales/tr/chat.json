@@ -133,9 +133,9 @@
 	"scrollToBottom": "Sohbetin altına kaydır",
 	"scrollToLatestCheckpoint": "Önceki checkpoint'e kaydır",
 	"loadEarlierMessages": "Önceki mesajları yükle",
-	"about": "Yerel öncelikli, kendi modelini getir ajan tabanlı IDE uzantısı — <br/>Maliyetini bil, önbelleğine güven, bilgini koru.",
+	"about": "Açık kaynaklı ajan tabanlı kodlama asistanı: yerel öncelikli, kendi anahtarını getir, telemetri yok.",
 	"support": {
-		"merch": "Roo+ ürünleri",
+		"merch": "Roo+'u destekle: ürün satın al",
 		"merchBlurb": "Repoyu uyanık tutar.",
 		"reportIssue": "Hata bildir veya özellik iste",
 		"discussions": "Tartışmalara katıl",
@@ -370,8 +370,8 @@
 	},
 	"announcement": {
 		"title": "Roo+ {{version}} yayınlandı",
-		"marketing": "Hediye fikri mi yok? Roo+ ürünleri: hayatındaki agentic geliştirici için. <merchLink>Mağazaya göz at</merchLink>",
-		"support": "Lütfen Roo+'u <githubLink>GitHub</githubLink>, <marketplaceLink>Visual Studio</marketplaceLink> ve <openVsxLink>Open VSX Registry</openVsxLink>'de destekle.",
+		"marketing": "Lütfen <githubLink>GitHub depomuzu</githubLink> yıldızlamayı düşünün",
+		"support": "Lütfen Roo+'u <githubLink>GitHub</githubLink> ve <openVsxLink>Open VSX Registry</openVsxLink>'de destekle.",
 		"release": {
 			"heading": "Yenilikler:",
 			"lines": {

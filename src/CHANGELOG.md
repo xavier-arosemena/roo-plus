@@ -12,7 +12,13 @@ The 3.89 pre-release line, promoted to stable. This launch ships the destructive
 
 ### 📣 What's New
 
-- 📝 Listings refreshed: the README, Open VSX description and locale pages now share the website message, with mode counts and version numbers removed from promotional copy
+- ✨ Help pages and brand cleanup — every help link now opens a committed in-app help page gated by a link-map check; Zoo branding is normalized to Roo+ across settings, locales and built-in modes; the fabricated Discord/Reddit/docs.roo.plus/support@zoocode.dev channels are replaced with the real GitHub channels (#263)
+- 🌐 Localization pass — the remaining hardcoded aria-labels, titles and placeholders are translated, missing keys added, and placeholder/tag drift reconciled across all 18 locales
+- 🎛️ Settings rename — the persisted auto-close settings are rebranded from Zoo to Roo with an idempotent migration so existing values (including false) survive (#454)
+- 📣 What's New popup re-arms on change — the announcement now re-fires whenever the highlights or the marketing line actually change (not only once per minor), its bullets are translatable per locale, and a standing promo slot sits above the heading
+- 🔒 Untrusted input hardened — array/record lengths are bounded before parsing at the custom-modes and MCP settings boundaries, and the gray-matter import guard is now a TypeScript-AST walk
+- 🐛 Correctness fixes — read-file clips long lines on code-point boundaries so surrogate pairs are never split (#1960), and API-request/reasoning rows stay visible after a batched tool group (#2126)
+- 📝 Listings refreshed: the README, Open VSX description and locale pages share the website message — mode counts and version numbers removed from promotional copy, and the README opening and description moved to the bring-your-own-key wording
 - 🔁 Codebase indexing recovers cleanly after an error — the file watcher is disposed before recovery rebuilds services, so a failed batch no longer keeps running against a stale watcher (#2329)
 - 🩺 Codebase indexing stops thrashing on a broken embedder — after three consecutive failed embedding batches the file watcher trips a circuit breaker, stops accepting file events and reports the failure instead of retrying indefinitely (#2329)
 - 🛡️ Command and skill frontmatter hardened — a crafted `SKILL.md` or slash-command header can no longer execute code; every frontmatter read now goes through one safe boundary that the test suite enforces for the whole source tree (#2456, #2420)

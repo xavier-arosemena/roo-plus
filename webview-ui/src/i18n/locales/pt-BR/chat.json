@@ -133,9 +133,9 @@
 	"scrollToBottom": "Rolar para o final do chat",
 	"scrollToLatestCheckpoint": "Rolar para o checkpoint anterior",
 	"loadEarlierMessages": "Carregar mensagens anteriores",
-	"about": "A extensão de IDE agêntico local-first, com seu próprio modelo — <br/>Conheça seus custos, confie no seu cache, mantenha seu conhecimento.",
+	"about": "Assistente de codificação agêntico de código aberto: local-first, traga sua própria chave, sem telemetria.",
 	"support": {
-		"merch": "Merch da Roo+",
+		"merch": "Apoie o Roo+: compre merch",
 		"merchBlurb": "Mantém o repo acordado.",
 		"reportIssue": "Relate um bug ou solicite um recurso",
 		"discussions": "Participe das discussões",
@@ -370,8 +370,8 @@
 	},
 	"announcement": {
 		"title": "Roo+ {{version}} lançado",
-		"marketing": "Sem ideia de presente? Merch da Roo+: para o desenvolvedor agêntico da sua vida. <merchLink>Ver a loja</merchLink>",
-		"support": "Apoie o Roo+ no <githubLink>GitHub</githubLink>, no <marketplaceLink>Visual Studio</marketplaceLink> e no <openVsxLink>Open VSX Registry</openVsxLink>.",
+		"marketing": "Considere dar uma estrela no nosso <githubLink>repositório do GitHub</githubLink>",
+		"support": "Apoie o Roo+ no <githubLink>GitHub</githubLink> e no <openVsxLink>Open VSX Registry</openVsxLink>.",
 		"release": {
 			"heading": "Novidades:",
 			"lines": {
