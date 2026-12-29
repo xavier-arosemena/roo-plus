@@ -32,11 +32,14 @@ const supportLinks = [
 		labelKey: "support.reviewUsOpenVsx",
 		href: EXTERNAL_LINKS.OPEN_VSX_REGISTRY,
 	},
-	{
-		icon: <Store className="size-4 shrink-0" aria-hidden />,
-		labelKey: "support.reviewUsMarketplace",
-		href: EXTERNAL_LINKS.MARKETPLACE_REVIEW,
-	},
+	// Commented out for now — to be re-activated in the future (the VS Code
+	// Marketplace listing is unavailable). Keep the entry and the i18n key so it
+	// can be restored without a re-translation.
+	// {
+	// 	icon: <Store className="size-4 shrink-0" aria-hidden />,
+	// 	labelKey: "support.reviewUsMarketplace",
+	// 	href: EXTERNAL_LINKS.MARKETPLACE_REVIEW,
+	// },
 	{
 		// Permanent merch link: the welcome tips block is the one place every
 		// user sees on first run, so it carries the standing shop link while the

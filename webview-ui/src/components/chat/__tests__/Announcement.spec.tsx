@@ -84,21 +84,18 @@ vi.mock("@vscode/webview-ui-toolkit/react", () => ({
 
 vi.mock("react-i18next", () => ({
 	Trans: ({ i18nKey, components }: { i18nKey: string; components?: Record<string, React.ReactElement> }) => {
-		// The rotating marketing slot: only its PLACEMENT and its merch link are
+		// The rotating marketing slot: only its PLACEMENT and its star link are
 		// asserted here. The copy itself is verified against the real locale
 		// files in Announcement.locales.spec.ts, so a mock that hardcodes English
 		// can never mask a missing key again.
-		if (i18nKey === "chat:announcement.marketing" && components?.merchLink) {
-			return (
-				<span>Holiday merch CTA {React.cloneElement(components.merchLink, undefined, "Browse the shop")}</span>
-			)
+		if (i18nKey === "chat:announcement.marketing" && components?.githubLink) {
+			return <span>Star CTA {React.cloneElement(components.githubLink, undefined, "Github repo")}</span>
 		}
 
 		if (i18nKey === "chat:announcement.support" && components?.githubLink) {
 			return (
 				<>
 					{React.cloneElement(components.githubLink, undefined, "GitHub")}
-					{React.cloneElement(components.marketplaceLink, undefined, "Visual Studio")}
 					{React.cloneElement(components.openVsxLink, undefined, "Open VSX Registry")}
 				</>
 			)
@@ -126,7 +123,7 @@ vi.mock("@src/i18n/TranslationContext", () => ({
 			}
 
 			if (key === "chat:announcement.title") {
-				return `Roo+ ${options?.version ?? ""} Released`
+				return `Roo+ ${options?.version ?? ""} released`
 			}
 
 			if (lineOverrides[key] !== undefined) {
@@ -164,7 +161,7 @@ describe("Announcement", () => {
 	it("renders the announcement title with the current version", () => {
 		render(<Announcement hideAnnouncement={vi.fn()} />)
 
-		expect(screen.getByText("Roo+ 3.77.4 Released")).toBeInTheDocument()
+		expect(screen.getByText("Roo+ 3.77.4 released")).toBeInTheDocument()
 	})
 
 	it("renders the changelog-derived highlights when data exists for the current version", () => {
@@ -232,18 +229,18 @@ describe("Announcement", () => {
 		render(<Announcement hideAnnouncement={vi.fn()} />)
 
 		const text = document.body.textContent ?? ""
-		const ctaAt = text.indexOf("Holiday merch CTA")
+		const ctaAt = text.indexOf("Star CTA")
 		const headingAt = text.indexOf("What's New:")
 		expect(ctaAt).toBeGreaterThanOrEqual(0)
 		expect(headingAt).toBeGreaterThanOrEqual(0)
 		expect(ctaAt).toBeLessThan(headingAt)
 	})
 
-	it("links the marketing CTA to the Roo+ merch shop", () => {
+	it("links the marketing CTA to the Roo+ GitHub repository", () => {
 		render(<Announcement hideAnnouncement={vi.fn()} />)
 
-		const merchLink = screen.getByRole("link", { name: "Browse the shop" })
-		expect(merchLink).toHaveAttribute("href", EXTERNAL_LINKS.MERCH)
+		const starLink = screen.getByRole("link", { name: "Github repo" })
+		expect(starLink).toHaveAttribute("href", EXTERNAL_LINKS.GITHUB_REPO)
 	})
 
 	it("links support users to the Roo+ GitHub repository", () => {
@@ -258,16 +255,10 @@ describe("Announcement", () => {
 		}
 	})
 
-	it("links support users to the VS Code Marketplace", () => {
+	it("does not render a Visual Studio Marketplace link", () => {
 		render(<Announcement hideAnnouncement={vi.fn()} />)
 
-		// The support footer renders a "Visual Studio" link that must point at
-		// the VS Code Marketplace (the social-link row uses a separate
-		// "VS Code Marketplace" accessible name, so this targets the footer link).
-		const marketplaceLinks = screen.getAllByRole("link", { name: "Visual Studio" })
-		expect(marketplaceLinks.length).toBeGreaterThan(0)
-		for (const link of marketplaceLinks) {
-			expect(link).toHaveAttribute("href", EXTERNAL_LINKS.MARKETPLACE)
-		}
+		expect(screen.queryByRole("link", { name: "Visual Studio" })).not.toBeInTheDocument()
+		expect(screen.queryByRole("link", { name: "VS Code Marketplace" })).not.toBeInTheDocument()
 	})
 })

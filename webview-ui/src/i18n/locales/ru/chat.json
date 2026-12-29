@@ -133,9 +133,9 @@
 	"scrollToBottom": "Прокрутить чат вниз",
 	"scrollToLatestCheckpoint": "Прокрутить к предыдущему чекпоинту",
 	"loadEarlierMessages": "Загрузить предыдущие сообщения",
-	"about": "Локальное, bring-your-own-model агентное расширение IDE — <br/>Знай свои расходы, доверяй своему кэшу, сохраняй свои знания.",
+	"about": "Открытый агентный помощник для кодирования: local-first, свой ключ, без телеметрии.",
 	"support": {
-		"merch": "Мерч Roo+",
+		"merch": "Поддержите Roo+: купите мерч",
 		"merchBlurb": "Держит репозиторий бодрым.",
 		"reportIssue": "Сообщить об ошибке или запросить функцию",
 		"discussions": "Присоединиться к обсуждениям",
@@ -343,8 +343,8 @@
 	},
 	"announcement": {
 		"title": "Выпущен Roo+ {{version}}",
-		"marketing": "Нет идеи для подарка? Мерч Roo+: для агентного разработчика в твоей жизни. <merchLink>В магазин</merchLink>",
-		"support": "Поддержите Roo+ на <githubLink>GitHub</githubLink>, <marketplaceLink>Visual Studio</marketplaceLink> и в <openVsxLink>Open VSX Registry</openVsxLink>.",
+		"marketing": "Пожалуйста, поставьте звезду нашему <githubLink>репозиторию GitHub</githubLink>",
+		"support": "Поддержите Roo+ на <githubLink>GitHub</githubLink> и в <openVsxLink>Open VSX Registry</openVsxLink>.",
 		"release": {
 			"heading": "Что нового:",
 			"lines": {

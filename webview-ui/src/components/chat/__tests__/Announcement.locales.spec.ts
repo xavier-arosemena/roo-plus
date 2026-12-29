@@ -19,7 +19,7 @@ import { fileURLToPath } from "node:url"
  *      asserted the behaviour of the mock rather than of the locale data.
  *
  * This spec reads the REAL locale files. A rotation that lands in only some
- * locales, drops the `<merchLink>` token, or reintroduces the dead
+ * locales, drops the `<githubLink>` token, or reintroduces the dead
  * `support.marketing` key fails here.
  */
 
@@ -79,11 +79,11 @@ describe("marketing slot locale integrity", () => {
 			expect((marketing ?? "").trim().length).toBeGreaterThan(0)
 		})
 
-		it("carries exactly one <merchLink> pair so the shop link renders", () => {
+		it("carries exactly one <githubLink> pair so the star link renders", () => {
 			const marketing = chat.announcement?.marketing ?? ""
 
-			expect(marketing.match(/<merchLink>/g)).toHaveLength(1)
-			expect(marketing.match(/<\/merchLink>/g)).toHaveLength(1)
+			expect(marketing.match(/<githubLink>/g)).toHaveLength(1)
+			expect(marketing.match(/<\/githubLink>/g)).toHaveLength(1)
 		})
 
 		it("defines the permanent merch link label and blurb", () => {

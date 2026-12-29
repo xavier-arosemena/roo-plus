@@ -160,9 +160,9 @@
 	"scrollToBottom": "捲動至對話底部",
 	"scrollToLatestCheckpoint": "捲動至上一個檢查點",
 	"loadEarlierMessages": "載入更早的訊息",
-	"about": "本地優先、自帶模型的智能體 IDE 擴充功能 — <br/>了解你的成本，信任你的快取，守護你的知識。",
+	"about": "開源代理式程式設計助理：本地優先、自帶金鑰、無遙測。",
 	"support": {
-		"merch": "Roo+ 周邊",
+		"merch": "支持 Roo+：購買周邊",
 		"merchBlurb": "讓儲存庫保持清醒。",
 		"reportIssue": "回報錯誤或請求功能",
 		"discussions": "加入討論",
@@ -396,8 +396,8 @@
 	},
 	"announcement": {
 		"title": "Roo+ {{version}} 已發布",
-		"marketing": "還在為節日禮物傷腦筋？Roo+ 周邊：送給你生活中的代理式開發者。<merchLink>逛逛商店</merchLink>",
-		"support": "請在 <githubLink>GitHub</githubLink>、<marketplaceLink>Visual Studio</marketplaceLink> 和 <openVsxLink>Open VSX Registry</openVsxLink> 上支持 Roo+。",
+		"marketing": "請考慮為我們的 <githubLink>GitHub 儲存庫</githubLink> 按個星",
+		"support": "請在 <githubLink>GitHub</githubLink> 和 <openVsxLink>Open VSX Registry</openVsxLink> 上支持 Roo+。",
 		"release": {
 			"heading": "新增功能：",
 			"lines": {

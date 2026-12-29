@@ -133,9 +133,9 @@
 	"scrollToBottom": "Cuộn xuống cuối cuộc trò chuyện",
 	"scrollToLatestCheckpoint": "Cuộn đến checkpoint trước đó",
 	"loadEarlierMessages": "Tải tin nhắn trước đó",
-	"about": "Tiện ích mở rộng IDE tác nhân local-first, tự mang mô hình của bạn — <br/>Biết chi phí của bạn, tin tưởng bộ nhớ cache của bạn, giữ kiến thức của bạn.",
+	"about": "Trợ lý lập trình agentic mã nguồn mở: local-first, tự mang khóa của bạn, không telemetry.",
 	"support": {
-		"merch": "Đồ merch Roo+",
+		"merch": "Ủng hộ Roo+: mua đồ merch",
 		"merchBlurb": "Giữ repo luôn tỉnh táo.",
 		"reportIssue": "Báo lỗi hoặc yêu cầu tính năng",
 		"discussions": "Tham gia thảo luận",
@@ -370,8 +370,8 @@
 	},
 	"announcement": {
 		"title": "Roo+ {{version}} đã phát hành",
-		"marketing": "Chưa biết tặng gì? Đồ merch Roo+: dành cho lập trình viên agentic trong đời bạn. <merchLink>Xem cửa hàng</merchLink>",
-		"support": "Hãy ủng hộ Roo+ trên <githubLink>GitHub</githubLink>, <marketplaceLink>Visual Studio</marketplaceLink> và <openVsxLink>Open VSX Registry</openVsxLink>.",
+		"marketing": "Hãy cân nhắc gắn sao cho <githubLink>repo GitHub</githubLink> của chúng tôi",
+		"support": "Hãy ủng hộ Roo+ trên <githubLink>GitHub</githubLink> và <openVsxLink>Open VSX Registry</openVsxLink>.",
 		"release": {
 			"heading": "Có gì mới:",
 			"lines": {

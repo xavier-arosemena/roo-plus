@@ -133,9 +133,9 @@
 	"scrollToBottom": "चैट के निचले हिस्से तक स्क्रॉल करें",
 	"scrollToLatestCheckpoint": "पिछले चेकपॉइंट तक स्क्रॉल करें",
 	"loadEarlierMessages": "पिछले संदेश लोड करें",
-	"about": "लोकल-फ़र्स्ट, ब्रिंग-योर-ओन-मॉडल एजेंटिक IDE एक्सटेंशन — <br/>अपनी लागत जानें, अपने कैश पर भरोसा करें, अपना ज्ञान बनाए रखें।",
+	"about": "ओपन-सोर्स एजेंटिक कोडिंग सहायक: लोकल-फ़र्स्ट, ब्रिंग-योर-ओन-की, कोई टेलीमेट्री नहीं।",
 	"support": {
-		"merch": "Roo+ मर्च",
+		"merch": "Roo+ का समर्थन करें: मर्च खरीदें",
 		"merchBlurb": "रेपो को जगाए रखता है।",
 		"reportIssue": "बग रिपोर्ट करें या फ़ीचर मांगें",
 		"discussions": "चर्चाओं में शामिल हों",
@@ -370,8 +370,8 @@
 	},
 	"announcement": {
 		"title": "Roo+ {{version}} रिलीज़ हो गया",
-		"marketing": "उपहार की सोच में उलझे हैं? Roo+ मर्च: आपके जीवन के एजेंटिक डेवलपर के लिए। <merchLink>शॉप देखें</merchLink>",
-		"support": "कृपया <githubLink>GitHub</githubLink>, <marketplaceLink>Visual Studio</marketplaceLink> और <openVsxLink>Open VSX Registry</openVsxLink> पर Roo+ का समर्थन करें।",
+		"marketing": "कृपया हमारे <githubLink>GitHub रेपो</githubLink> को स्टार देने पर विचार करें",
+		"support": "कृपया <githubLink>GitHub</githubLink> और <openVsxLink>Open VSX Registry</openVsxLink> पर Roo+ का समर्थन करें।",
 		"release": {
 			"heading": "नया क्या है:",
 			"lines": {

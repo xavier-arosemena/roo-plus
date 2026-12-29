@@ -133,9 +133,9 @@
 	"scrollToBottom": "Desplaça't al final del xat",
 	"scrollToLatestCheckpoint": "Desplaça't al checkpoint anterior",
 	"loadEarlierMessages": "Carrega els missatges anteriors",
-	"about": "L'extensió d'IDE agentic local-first, amb el teu propi model — <br/>Coneix els teus costos, confia en la teva memòria cau, conserva el teu coneixement.",
+	"about": "Assistent de codificació agentic de codi obert: local-first, porta la teva clau, sense telemetria.",
 	"support": {
-		"merch": "Marxandatge de Roo+",
+		"merch": "Dóna suport a Roo+: compra marxandatge",
 		"merchBlurb": "Manté el repo despert.",
 		"reportIssue": "Informa d'un error o demana una funció",
 		"discussions": "Uneix-te als debats",
@@ -370,8 +370,8 @@
 	},
 	"announcement": {
 		"title": "S'ha publicat Roo+ {{version}}",
-		"marketing": "Sense idees per als regals? Marxandatge de Roo+: per al desenvolupador agèntic de la teva vida. <merchLink>Veure la botiga</merchLink>",
-		"support": "Si us plau, dóna suport a Roo+ a <githubLink>GitHub</githubLink>, <marketplaceLink>Visual Studio</marketplaceLink> i al <openVsxLink>Registre Open VSX</openVsxLink>.",
+		"marketing": "Considera donar una estrella al nostre <githubLink>repositori de GitHub</githubLink>",
+		"support": "Si us plau, dóna suport a Roo+ a <githubLink>GitHub</githubLink> i al <openVsxLink>Registre Open VSX</openVsxLink>.",
 		"release": {
 			"heading": "Novetats:",
 			"lines": {
