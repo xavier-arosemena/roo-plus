@@ -12,7 +12,7 @@ overrides:
     tar-fs: ">=3.1.1"
     esbuild: "0.28.1"
     rollup: "4.60.4"
-    vite: "8.1.6"
+    vite: "8.1.7"
     # undici (HIGH x3: patched >=6.29.1). Deliberately the caret, NOT ">=": an
     # open-ended range resolves to the undici 8 major, which changes the fetch /
     # Agent surface this extension uses. Stay on the 6.x line the code targets.
@@ -38,6 +38,19 @@ overrides:
     # when spawning batch files; patched >=7.1.0) — transitive via
     # @changesets/cli>spawndamnit.
     cross-spawn: "^7.1.0"
+
+    # es-toolkit (HIGH: GHSA-mc5p-3gj7-h877 — template injection; patched
+    # >=1.53.1) — transitive via apps/cli>ink and webview-ui>mermaid.
+    es-toolkit: "^1.53.1"
+
+    # parse5 (HIGH: GHSA-wp8c-jm64-5g84; patched >=8.1.1) — the @vscode/vsce 4
+    # release tooling depends on parse5 directly (cheerio dropped), not shipped.
+    parse5: "^8.1.1"
+
+    # unzipper (HIGH: GHSA-2756-j7rr-9464; patched >=0.12.5) — transitive via
+    # exceljs (xlsx reading). @aws-sdk/client-s3 (optional, lazily required for
+    # S3 sources) is kept external in src/esbuild.mjs so the bundle builds.
+    unzipper: "^0.12.5"
 
     # minimatch — path-specific to keep major versions aligned
     "mocha>minimatch": "^5.1.8"
