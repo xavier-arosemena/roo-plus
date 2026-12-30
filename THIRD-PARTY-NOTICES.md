@@ -241,7 +241,7 @@ or a shipped binary component, is missing from this file.
 | ------- | ------- |
 | `tslib` | `2.8.1` |
 
-### Apache-2.0 (56 packages)
+### Apache-2.0 (54 packages)
 
 | Package                                         | Version    |
 | ----------------------------------------------- | ---------- |
@@ -277,8 +277,6 @@ or a shipped binary component, is missing from this file.
 | `@aws-sdk/xml-builder`                          | `3.972.33` |
 | `@aws/lambda-invoke-store`                      | `0.3.0`    |
 | `@google/genai`                                 | `2.16.0`   |
-| `@lmstudio/lms-isomorphic`                      | `0.4.6`    |
-| `@lmstudio/sdk`                                 | `1.5.0`    |
 | `@opentelemetry/api`                            | `1.9.0`    |
 | `@qdrant/js-client-rest`                        | `1.18.0`   |
 | `@smithy/core`                                  | `3.29.1`   |
@@ -297,7 +295,7 @@ or a shipped binary component, is missing from this file.
 | `google-logging-utils`                          | `1.1.3`    |
 | `human-signals`                                 | `5.0.0`    |
 | `long`                                          | `5.3.2`    |
-| `openai`                                        | `5.23.2`   |
+| `openai`                                        | `6.49.0`   |
 | `readdir-glob`                                  | `1.1.3`    |
 | `typescript`                                    | `5.9.3`    |
 | `workerpool`                                    | `10.0.3`   |
@@ -327,7 +325,7 @@ or a shipped binary component, is missing from this file.
 | `esprima`            | `4.0.1`  |
 | `json-schema-typed`  | `8.0.2`  |
 | `lop`                | `0.4.2`  |
-| `mammoth`            | `1.11.0` |
+| `mammoth`            | `1.13.1` |
 | `option`             | `0.2.4`  |
 
 ### BSD-3-Clause (21 packages)
@@ -356,23 +354,20 @@ or a shipped binary component, is missing from this file.
 | `sprintf-js`                 | `1.0.3`  |
 | `sprintf-js`                 | `1.1.3`  |
 
-### ISC (22 packages)
+### ISC (19 packages)
 
 | Package               | Version  |
 | --------------------- | -------- |
 | `@isaacs/cliui`       | `8.0.2`  |
 | `foreground-child`    | `3.3.1`  |
-| `fstream`             | `1.0.12` |
 | `graceful-fs`         | `4.2.11` |
 | `inherits`            | `2.0.4`  |
 | `isexe`               | `2.0.0`  |
 | `json-stringify-safe` | `5.0.1`  |
-| `listenercount`       | `1.0.1`  |
 | `lru-cache`           | `11.2.2` |
 | `minimatch`           | `5.1.9`  |
 | `minipass`            | `7.1.2`  |
 | `once`                | `1.4.0`  |
-| `rimraf`              | `2.7.1`  |
 | `saxes`               | `5.0.1`  |
 | `semver`              | `7.7.3`  |
 | `setprototypeof`      | `1.2.0`  |
@@ -383,7 +378,7 @@ or a shipped binary component, is missing from this file.
 | `yaml`                | `2.9.0`  |
 | `zod-to-json-schema`  | `3.25.2` |
 
-### MIT (294 packages)
+### MIT (288 packages)
 
 | Package                                  | Version    |
 | ---------------------------------------- | ---------- |
@@ -419,11 +414,10 @@ or a shipped binary component, is missing from this file.
 | `async`                                  | `3.2.6`    |
 | `async-mutex`                            | `0.5.0`    |
 | `asynckit`                               | `0.4.0`    |
-| `axios`                                  | `1.20.0`   |
+| `axios`                                  | `1.23.0`   |
 | `balanced-match`                         | `4.0.4`    |
 | `base64-js`                              | `1.5.1`    |
 | `bignumber.js`                           | `9.3.1`    |
-| `binary`                                 | `0.3.0`    |
 | `bl`                                     | `4.1.0`    |
 | `bluebird`                               | `3.7.2`    |
 | `body-parser`                            | `2.4.0`    |
@@ -432,11 +426,9 @@ or a shipped binary component, is missing from this file.
 | `brace-expansion`                        | `5.0.12`   |
 | `buffer`                                 | `5.7.1`    |
 | `buffer-crc32`                           | `0.2.13`   |
-| `buffer-indexof-polyfill`                | `1.0.2`    |
 | `bytes`                                  | `3.1.2`    |
 | `call-bind-apply-helpers`                | `1.0.2`    |
 | `call-bound`                             | `1.0.4`    |
-| `chalk`                                  | `4.1.2`    |
 | `chokidar`                               | `4.0.3`    |
 | `clone`                                  | `2.1.2`    |
 | `clone-deep`                             | `4.0.1`    |
@@ -454,7 +446,7 @@ or a shipped binary component, is missing from this file.
 | `core-util-is`                           | `1.0.3`    |
 | `cors`                                   | `2.8.5`    |
 | `crc32-stream`                           | `4.0.3`    |
-| `cross-spawn`                            | `7.0.6`    |
+| `cross-spawn`                            | `7.1.2`    |
 | `data-uri-to-buffer`                     | `4.0.1`    |
 | `dayjs`                                  | `1.11.21`  |
 | `debug`                                  | `4.4.3`    |
@@ -499,6 +491,7 @@ or a shipped binary component, is missing from this file.
 | `fresh`                                  | `2.0.0`    |
 | `from`                                   | `0.1.7`    |
 | `fs-constants`                           | `1.0.0`    |
+| `fs-extra`                               | `11.3.1`   |
 | `fs-extra`                               | `7.0.1`    |
 | `function-bind`                          | `1.1.2`    |
 | `get-folder-size`                        | `5.0.0`    |
@@ -539,7 +532,7 @@ or a shipped binary component, is missing from this file.
 | `json-schema-traverse`                   | `1.0.0`    |
 | `json-stream-stringify`                  | `3.1.7`    |
 | `jsonfile`                               | `4.0.0`    |
-| `jsonschema`                             | `1.5.0`    |
+| `jsonfile`                               | `6.2.1`    |
 | `jwa`                                    | `2.0.1`    |
 | `jws`                                    | `4.0.1`    |
 | `kind-of`                                | `6.0.3`    |
@@ -570,8 +563,6 @@ or a shipped binary component, is missing from this file.
 | `mime-types`                             | `2.1.35`   |
 | `mime-types`                             | `3.0.1`    |
 | `mimic-fn`                               | `4.0.0`    |
-| `minimist`                               | `1.2.8`    |
-| `mkdirp`                                 | `0.5.6`    |
 | `monaco-vscode-textmate-theme-converter` | `0.1.7`    |
 | `ms`                                     | `2.1.3`    |
 | `negotiator`                             | `1.0.0`    |
@@ -579,6 +570,7 @@ or a shipped binary component, is missing from this file.
 | `node-domexception`                      | `1.0.0`    |
 | `node-ensure`                            | `0.0.0`    |
 | `node-fetch`                             | `3.3.2`    |
+| `node-int64`                             | `0.4.0`    |
 | `normalize-path`                         | `3.0.0`    |
 | `npm-run-path`                           | `5.3.0`    |
 | `object-assign`                          | `4.1.1`    |
@@ -595,7 +587,6 @@ or a shipped binary component, is missing from this file.
 | `p-wait-for`                             | `5.0.2`    |
 | `parseurl`                               | `1.3.3`    |
 | `partial-json`                           | `0.1.7`    |
-| `path-is-absolute`                       | `1.0.1`    |
 | `path-key`                               | `3.1.1`    |
 | `path-key`                               | `4.0.0`    |
 | `path-to-regexp`                         | `8.4.2`    |
@@ -606,7 +597,6 @@ or a shipped binary component, is missing from this file.
 | `process-nextick-args`                   | `2.0.1`    |
 | `proper-lockfile`                        | `4.1.2`    |
 | `proxy-addr`                             | `2.0.8`    |
-| `proxy-from-env`                         | `2.1.0`    |
 | `ps-tree`                                | `1.2.0`    |
 | `range-parser`                           | `1.2.1`    |
 | `raw-body`                               | `3.0.2`    |
@@ -649,7 +639,6 @@ or a shipped binary component, is missing from this file.
 | `strip-bom`                              | `5.0.0`    |
 | `strip-bom-string`                       | `1.0.0`    |
 | `strip-final-newline`                    | `3.0.0`    |
-| `supports-color`                         | `7.2.0`    |
 | `supports-color`                         | `8.1.1`    |
 | `tar-stream`                             | `2.2.0`    |
 | `through`                                | `2.3.8`    |
@@ -662,8 +651,9 @@ or a shipped binary component, is missing from this file.
 | `undici`                                 | `6.29.1`   |
 | `undici-types`                           | `6.21.0`   |
 | `universalify`                           | `0.1.2`    |
+| `universalify`                           | `2.0.1`    |
 | `unpipe`                                 | `1.0.0`    |
-| `unzipper`                               | `0.10.14`  |
+| `unzipper`                               | `0.12.5`   |
 | `util-deprecate`                         | `1.0.2`    |
 | `uuid`                                   | `11.1.1`   |
 | `uuid`                                   | `14.0.1`   |
@@ -674,35 +664,31 @@ or a shipped binary component, is missing from this file.
 | `whatwg-fetch`                           | `3.6.20`   |
 | `windows-release`                        | `6.1.0`    |
 | `wrap-ansi`                              | `7.0.0`    |
-| `ws`                                     | `8.21.0`   |
-| `ws`                                     | `8.21.3`   |
+| `ws`                                     | `8.23.1`   |
 | `xmlbuilder`                             | `10.1.1`   |
 | `xmlchars`                               | `2.2.0`    |
 | `yocto-queue`                            | `1.2.2`    |
 | `zip-stream`                             | `4.1.1`    |
-| `zod`                                    | `3.25.76`  |
+| `zod`                                    | `4.6.7`    |
 
-### MIT/X11 (2 packages)
+### PSF-2.0 (1 packages)
 
 | Package    | Version |
 | ---------- | ------- |
-| `chainsaw` | `0.1.0` |
-| `traverse` | `0.3.9` |
+| `argparse` | `3.0.5` |
 
-### Unknown (4 packages)
+### Unknown (3 packages)
 
 | Package                | Version  |
 | ---------------------- | -------- |
 | `@mistralai/mistralai` | `1.15.1` |
 | `ai-sdk-provider-poe`  | `2.0.18` |
-| `buffers`              | `0.1.1`  |
 | `map-stream`           | `0.1.0`  |
 
-### Unlicense (3 packages)
+### Unlicense (2 packages)
 
 | Package             | Version  |
 | ------------------- | -------- |
-| `big-integer`       | `1.6.52` |
 | `fast-sha256`       | `1.3.0`  |
 | `tree-sitter-wasms` | `0.1.13` |
 
