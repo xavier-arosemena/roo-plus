@@ -125,7 +125,10 @@ async function main() {
 		// global-agent must be external because it dynamically patches Node.js http/https modules
 		// which breaks when bundled. It needs access to the actual Node.js module instances.
 		// undici must be bundled because our VSIX is packaged with `--no-dependencies`.
-		external: ["vscode", "esbuild", "global-agent", "@vscode/ripgrep"],
+		// @aws-sdk/client-s3 is an optional, lazily-required dependency of unzipper 0.12
+		// (only used for S3 sources, never by exceljs); kept external so the patched
+		// unzipper bundles without pulling the AWS SDK.
+		external: ["vscode", "esbuild", "global-agent", "@vscode/ripgrep", "@aws-sdk/client-s3"],
 	}
 
 	/**

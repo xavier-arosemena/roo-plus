@@ -23,13 +23,13 @@ export const Announcements: Record<string, ReleaseAnnouncement> = {
 	"3.89.0": {
 		version: "3.89.0",
 		highlights: [
+			"🛡️ Newly-surfaced dependency advisories cleared — bumped axios, dompurify, mammoth, vite, domutils, es-toolkit, parse5 and unzipper, and migrated to zod 4 (with cross-spawn and ws overrides)",
+			"🔒 Hardened code-index file reads — the Qdrant core now reads only regular files at their workspace paths (new readIndexableFile module) and is realigned with upstream/main",
 			"✨ Help pages and brand cleanup — every help link now opens a committed in-app help page gated by a link-map check; Zoo branding is normalized to Roo+ across settings, locales and built-in modes; the fabricated Discord/Reddit/docs.roo.plus/support@zoocode.dev channels are replaced with the real GitHub channels (#263)",
 			"🌐 Localization pass — the remaining hardcoded aria-labels, titles and placeholders are translated, missing keys added, and placeholder/tag drift reconciled across all 18 locales",
 			"🎛️ Settings rename — the persisted auto-close settings are rebranded from Zoo to Roo with an idempotent migration so existing values (including false) survive (#454)",
-			"📣 What's New popup re-arms on change — the announcement now re-fires whenever the highlights or the marketing line actually change (not only once per minor), its bullets are translatable per locale, and a standing promo slot sits above the heading",
-			"🔒 Untrusted input hardened — array/record lengths are bounded before parsing at the custom-modes and MCP settings boundaries, and the gray-matter import guard is now a TypeScript-AST walk",
 		],
-		contentHash: "a5eb529632892d79",
+		contentHash: "1769bb376964337a",
 	},
 }
 
