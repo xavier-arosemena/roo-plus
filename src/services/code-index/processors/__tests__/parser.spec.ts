@@ -39,6 +39,7 @@ const mockLanguageParser = {
 					children: [],
 					type: "program",
 				},
+				delete: vi.fn(),
 			})),
 		},
 		query: {
