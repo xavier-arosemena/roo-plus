@@ -376,9 +376,11 @@
 			"heading": "Novedades:",
 			"lines": {
 				"3_89_0": {
-					"h1": "🛡️ El guardián de comandos viene incluido — el guardián de comandos destructivos se empaqueta para 5 plataformas, verificado por hash y sin descarga al iniciar (#479)",
-					"h2": "📦 Instalación ~14 MB más ligera — de 1.932 a 1.278 archivos empaquetados, sin source maps y con temas Shiki seleccionados (#13)",
-					"h3": "🚀 Nuevos modelos — DeepSeek V4.1 Flash (opencode-go) y grok-build-0.1 (xAI)"
+					"h1": "🛡️ Avisos de dependencias recién detectados resueltos — actualizados axios, dompurify, mammoth, vite, domutils, es-toolkit, parse5 y unzipper, y migración a zod 4 (con sustituciones de cross-spawn y ws)",
+					"h2": "🔒 Lecturas de archivos del índice de código reforzadas — el núcleo de Qdrant ahora solo lee archivos regulares en sus rutas del espacio de trabajo (nuevo módulo readIndexableFile) y está realineado con upstream/main",
+					"h3": "✨ Páginas de ayuda y limpieza de marca — cada enlace de ayuda ahora abre una página de ayuda integrada, versionada y validada por una comprobación del mapa de enlaces; la marca upstream se normaliza a Roo+ en ajustes, idiomas y modos integrados; los canales inventados Discord/Reddit/docs.roo.plus/support@zoocode.dev se sustituyen por los canales reales de GitHub (#263)",
+					"h4": "🌐 Pasada de localización — se traducen las aria-labels, títulos y placeholders que quedaban codificados a mano, se añaden claves que faltaban y se reconcilian las divergencias de placeholders/etiquetas en los 18 idiomas",
+					"h5": "🎛️ Cambio de nombre de los ajustes — los ajustes persistidos de cierre automático se renombran del nombre upstream a Roo con una migración idempotente para que los valores existentes (incluido false) sobrevivan (#454)"
 				}
 			},
 			"highlight1": "🎉 El hito uno está cerrado: una versión estable, más de 300 modos y una hoja de ruta clara para el camino que queda por delante. No podríamos estar más emocionados por lo que viene.",

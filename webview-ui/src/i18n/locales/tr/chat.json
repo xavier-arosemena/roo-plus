@@ -376,9 +376,11 @@
 			"heading": "Yenilikler:",
 			"lines": {
 				"3_89_0": {
-					"h1": "🛡️ Komut koruması artık dahili — yıkıcı komut koruması 5 platform için paketlendi, hash ile doğrulandı ve başlangıçta indirme yok (#479)",
-					"h2": "📦 ~14 MB daha hafif kurulum — 1.932 → 1.278 paket dosyası, source map yok, seçilmiş Shiki temaları (#13)",
-					"h3": "🚀 Yeni modeller — DeepSeek V4.1 Flash (opencode-go) ve grok-build-0.1 (xAI)"
+					"h1": "🛡️ Yeni ortaya çıkan bağımlılık uyarıları giderildi — axios, dompurify, mammoth, vite, domutils, es-toolkit, parse5 ve unzipper güncellendi ve zod 4'e geçildi (cross-spawn ve ws geçersiz kılmalarıyla)",
+					"h2": "🔒 Kod dizini dosya okumaları sertleştirildi — Qdrant çekirdeği artık yalnızca çalışma alanı yollarındaki normal dosyaları okuyor (yeni readIndexableFile modülü) ve upstream/main ile yeniden hizalandı",
+					"h3": "✨ Yardım sayfaları ve marka temizliği — her yardım bağlantısı artık bağlantı haritası denetimiyle korunan, commit'lenmiş bir uygulama içi yardım sayfası açıyor; upstream markası ayarlar, diller ve yerleşik modlarda Roo+ olarak normalleştirildi; uydurma Discord/Reddit/docs.roo.plus/support@zoocode.dev kanalları gerçek GitHub kanallarıyla değiştirildi (#263)",
+					"h4": "🌐 Yerelleştirme turu — kalan sabit kodlanmış aria-label, başlık ve yer tutucular çevrildi, eksik anahtarlar eklendi ve 18 dilin tamamında yer tutucu/etiket uyumsuzlukları giderildi",
+					"h5": "🎛️ Ayar adlandırması — kayıtlı otomatik kapatma ayarları, mevcut değerlerin (false dahil) korunması için idempotent bir geçişle upstream adından Roo'ya yeniden adlandırıldı (#454)"
 				}
 			},
 			"highlight1": "🎉 Birinci kilometre taşı tamamlandı — kararlı bir sürüm, 300'den fazla mod ve ilerideki yol için net bir yol haritası. Sırada ne olduğu için daha heyecanlı olamazdık.",

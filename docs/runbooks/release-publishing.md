@@ -172,6 +172,16 @@ the hashes of both builds are recorded in
   consumed (e.g. published as a pre-release by mistake), the stable **must** move
   to the next patch.
 
+## Announcement bullets (What's New)
+
+The in-app popup copy is generated from the top `### 📣 What's New` bullets of the
+current minor's changelog section, and every locale overrides them via
+`chat:announcement.release.lines.<line>.h1..hN`. Regenerate the asset, have the
+bullets **approved**, translate them into **all 18 locales** and validate per
+[`announcement-bullets.md`](announcement-bullets.md:1) **before** every
+pre-release. The popup re-arms on every published version, so whatever is
+committed is what users see after the update.
+
 ## Guard chain — read this before touching the workflows
 
 **Pre-release** ([`pre-release-publish.yml`](../../.github/workflows/pre-release-publish.yml:1)):

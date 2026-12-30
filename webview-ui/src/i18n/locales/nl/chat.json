@@ -349,9 +349,11 @@
 			"heading": "Wat is nieuw:",
 			"lines": {
 				"3_89_0": {
-					"h1": "🛡️ Opdrachtbeveiliging is ingebouwd — de bescherming tegen destructieve opdrachten is gebundeld voor 5 platforms, hash-geverifieerd en zonder download bij het opstarten (#479)",
-					"h2": "📦 ~14 MB kleinere installatie — 1.932 → 1.278 verpakte bestanden, geen source maps meer, geselecteerde Shiki-thema's (#13)",
-					"h3": "🚀 Nieuwe modellen — DeepSeek V4.1 Flash (opencode-go) en grok-build-0.1 (xAI)"
+					"h1": "🛡️ Nieuw opgedoken dependency-advisories opgelost — axios, dompurify, mammoth, vite, domutils, es-toolkit, parse5 en unzipper bijgewerkt, en gemigreerd naar zod 4 (met overrides voor cross-spawn en ws)",
+					"h2": "🔒 Bestandslezen van de code-index gehard — de Qdrant-kern leest nu alleen reguliere bestanden op hun workspace-paden (nieuwe module readIndexableFile) en is weer uitgelijnd met upstream/main",
+					"h3": "✨ Helppagina's en merkopschoning — elke hulplink opent nu een gecommitte in-app helppagina die beveiligd is door een linkmap-controle; het upstream-merk is genormaliseerd naar Roo+ in instellingen, talen en ingebouwde modi; de verzonnen kanalen Discord/Reddit/docs.roo.plus/support@zoocode.dev zijn vervangen door de echte GitHub-kanalen (#263)",
+					"h4": "🌐 Lokalisatieronde — de resterende hardcoded aria-labels, titels en placeholders zijn vertaald, ontbrekende sleutels toegevoegd en afwijkingen in placeholders/tags in alle 18 talen rechtgetrokken",
+					"h5": "🎛️ Instellingen hernoemd — de opgeslagen automatisch-sluiten-instellingen heten nu Roo in plaats van de upstream-naam, met een idempotente migratie zodat bestaande waarden (inclusief false) behouden blijven (#454)"
 				}
 			},
 			"highlight1": "🎉 Mijlpaal één zit erop: een stabiele release, 300+ modi en een duidelijke roadmap voor de weg vooruit. We kunnen niet enthousiaster zijn over wat er komt.",

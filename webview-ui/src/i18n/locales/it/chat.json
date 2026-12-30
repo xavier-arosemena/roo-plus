@@ -376,9 +376,11 @@
 			"heading": "Novità:",
 			"lines": {
 				"3_89_0": {
-					"h1": "🛡️ La protezione dei comandi è integrata — la protezione dai comandi distruttivi è inclusa per 5 piattaforme, verificata tramite hash e senza download all'avvio (#479)",
-					"h2": "📦 Installazione ~14 MB più leggera — da 1.932 a 1.278 file impacchettati, source map rimossi e temi Shiki selezionati (#13)",
-					"h3": "🚀 Nuovi modelli — DeepSeek V4.1 Flash (opencode-go) e grok-build-0.1 (xAI)"
+					"h1": "🛡️ Avvisi di dipendenza appena emersi risolti — aggiornati axios, dompurify, mammoth, vite, domutils, es-toolkit, parse5 e unzipper, e migrazione a zod 4 (con override di cross-spawn e ws)",
+					"h2": "🔒 Letture dei file del code-index rafforzate — il core Qdrant ora legge solo file regolari ai loro percorsi nel workspace (nuovo modulo readIndexableFile) ed è riallineato con upstream/main",
+					"h3": "✨ Pagine di aiuto e pulizia del brand — ogni link di aiuto apre ora una pagina di aiuto in-app versionata e protetta da un controllo della mappa dei link; il brand upstream è normalizzato in Roo+ in impostazioni, lingue e modalità integrate; i canali inventati Discord/Reddit/docs.roo.plus/support@zoocode.dev sono sostituiti con i veri canali GitHub (#263)",
+					"h4": "🌐 Passata di localizzazione — le aria-label, i titoli e i placeholder ancora hardcoded sono tradotti, le chiavi mancanti aggiunte e le divergenze di placeholder/tag riconciliate in tutte le 18 lingue",
+					"h5": "🎛️ Rinomina delle impostazioni — le impostazioni persistenti di chiusura automatica passano dal nome upstream a Roo con una migrazione idempotente così che i valori esistenti (incluso false) sopravvivano (#454)"
 				}
 			},
 			"highlight1": "🎉 Il traguardo uno è raggiunto: una versione stabile, oltre 300 modalità e una roadmap chiara per il cammino che ci attende. Non potremmo essere più entusiasti di ciò che verrà.",
