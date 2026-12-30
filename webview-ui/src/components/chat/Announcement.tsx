@@ -20,8 +20,10 @@ interface AnnouncementProps {
  * LINE-KEYED announcement content (iterate-then-stabilize release policy).
  *
  * The popup trigger is version-derived (`ClineProvider.latestAnnouncementId`
- * returns the RESOLVED line base `v<major>.<minor>.0`, arming once per minor)
- * and the content is changelog-derived (`@roo/announcements`). Announcements
+ * returns the RESOLVED line base `v<major>.<minor>.0`; the sibling
+ * `latestAnnouncementHash` pins the fingerprint to the published version, so the
+ * popup re-arms on EVERY pre-release and stable publication) and the content is
+ * changelog-derived (`@roo/announcements`). Announcements
  * are keyed once per MINOR LINE at the line base `<major>.<minor>.0`; ANY patch
  * on the minor (pre-release patches like 3.86.19 or the stable patch like
  * 3.88.3) resolves to the line base's highlights at runtime via
@@ -35,6 +37,12 @@ interface AnnouncementProps {
  * the user's language. `defaultValue` keeps the English bullet as a per-entry
  * fallback, so a locale only translates the bullets it actually has. The
  * `highlight1..3` keys remain the fallback when no generated data exists.
+ *
+ * Because an existing `hN` override WINS over the generated bullet, the locale
+ * block must be retranslated whenever the changelog bullets change, and stale
+ * `hN` keys past the new bullet count must be deleted. The full procedure
+ * (regenerate -> present for approval -> translate all 18 locales -> validate)
+ * lives in docs/runbooks/announcement-bullets.md.
  *
  * The MARKETING slot (`chat:announcement.marketing`) sits ABOVE the "What's
  * New" heading, is translatable, and may embed links (it carries a

@@ -376,9 +376,11 @@
 			"heading": "Co nowego:",
 			"lines": {
 				"3_89_0": {
-					"h1": "🛡️ Ochrona poleceń jest wbudowana — ochrona przed destrukcyjnymi poleceniami jest dołączona dla 5 platform, zweryfikowana skrótem i bez pobierania przy starcie (#479)",
-					"h2": "📦 Instalacja lżejsza o ~14 MB — 1 932 → 1 278 pakowanych plików, bez source map, wyselekcjonowane motywy Shiki (#13)",
-					"h3": "🚀 Nowe modele — DeepSeek V4.1 Flash (opencode-go) i grok-build-0.1 (xAI)"
+					"h1": "🛡️ Rozwiązano nowo ujawnione zalecenia dotyczące zależności — zaktualizowano axios, dompurify, mammoth, vite, domutils, es-toolkit, parse5 i unzipper oraz zmigrowano do zod 4 (z nadpisaniami cross-spawn i ws)",
+					"h2": "🔒 Wzmocniono odczyt plików indeksu kodu — rdzeń Qdrant czyta teraz tylko zwykłe pliki w ich ścieżkach obszaru roboczego (nowy moduł readIndexableFile) i jest ponownie wyrównany z upstream/main",
+					"h3": "✨ Strony pomocy i porządki w marce — każdy link pomocy otwiera teraz zacommitowaną stronę pomocy w aplikacji, chronioną sprawdzeniem mapy linków; marka upstream jest ujednolicona do Roo+ w ustawieniach, językach i wbudowanych trybach; wymyślone kanały Discord/Reddit/docs.roo.plus/support@zoocode.dev zastąpiono prawdziwymi kanałami GitHub (#263)",
+					"h4": "🌐 Przegląd lokalizacji — przetłumaczono pozostałe zakodowane na stałe aria-labels, tytuły i placeholdery, dodano brakujące klucze i uzgodniono rozbieżności placeholderów/tagów we wszystkich 18 językach",
+					"h5": "🎛️ Zmiana nazw ustawień — zapisane ustawienia automatycznego zamykania przemianowano z nazwy upstream na Roo, z idempotentną migracją, aby istniejące wartości (w tym false) przetrwały (#454)"
 				}
 			},
 			"highlight1": "🎉 Kamień milowy numer jeden za nami — stabilna wersja, ponad 300 trybów i jasna mapa drogowa na przyszłość. Nie możemy być bardziej podekscytowani tym, co przed nami.",

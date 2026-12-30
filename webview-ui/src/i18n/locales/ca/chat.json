@@ -376,9 +376,11 @@
 			"heading": "Novetats:",
 			"lines": {
 				"3_89_0": {
-					"h1": "🛡️ El guard de comandes ve integrat — el guard de comandes destructives s'inclou per a 5 plataformes, verificat per hash i sense descàrrega a l'inici (#479)",
-					"h2": "📦 Instal·lació ~14 MB més lleugera — de 1.932 a 1.278 fitxers empaquetats, sense source maps i amb temes Shiki seleccionats (#13)",
-					"h3": "🚀 Nous models — DeepSeek V4.1 Flash (opencode-go) i grok-build-0.1 (xAI)"
+					"h1": "🛡️ Avisos de dependències acabats de detectar resolts — actualitzats axios, dompurify, mammoth, vite, domutils, es-toolkit, parse5 i unzipper, i migració a zod 4 (amb substitucions de cross-spawn i ws)",
+					"h2": "🔒 Lectures de fitxers de l'índex de codi endurides — el nucli de Qdrant ara només llegeix fitxers regulars a les seves rutes de l'espai de treball (nou mòdul readIndexableFile) i està realineat amb upstream/main",
+					"h3": "✨ Pàgines d'ajuda i neteja de marca — cada enllaç d'ajuda ara obre una pàgina d'ajuda integrada versionada, validada per una comprovació del mapa d'enllaços; la marca upstream es normalitza a Roo+ a la configuració, els idiomes i els modes integrats; els canals fabricats Discord/Reddit/docs.roo.plus/support@zoocode.dev se substitueixen pels canals reals de GitHub (#263)",
+					"h4": "🌐 Passada de localització — es tradueixen les aria-labels, títols i placeholders codificats a mà que quedaven, s'afegeixen claus que faltaven i es reconcilien les desviacions de placeholders/etiquetes als 18 idiomes",
+					"h5": "🎛️ Canvi de nom de la configuració — la configuració persistida de tancament automàtic es rebateja de l'upstream a Roo amb una migració idempotent perquè els valors existents (inclòs false) sobrevisquin (#454)"
 				}
 			},
 			"highlight1": "🎉 El primer fita ja és aquí: una versió estable, més de 300 modes i un full de ruta clar per al camí que tenim al davant. No podríem estar més emocionats amb el que ve.",

@@ -2,6 +2,8 @@ import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
+import { Announcements } from "@roo/announcements"
+
 /**
  * Locale-integrity gate for the "What's New" popup's marketing slot.
  *
@@ -47,7 +49,11 @@ const resolveLocalesDir = (): string => {
 }
 
 interface ChatLocale {
-	announcement?: { title?: string; marketing?: string }
+	announcement?: {
+		title?: string
+		marketing?: string
+		release?: { lines?: Record<string, Record<string, string>> }
+	}
 	support?: { marketing?: string; merch?: string; merchBlurb?: string }
 }
 
@@ -95,6 +101,64 @@ describe("marketing slot locale integrity", () => {
 
 		it("no longer defines the dead support.marketing key", () => {
 			expect(chat.support ?? {}).not.toHaveProperty("marketing")
+		})
+	})
+})
+
+/**
+ * Locale-integrity gate for the translated "What's New" bullets.
+ *
+ * Regression for the 3.89.12/3.89.13 defect: stale
+ * `chat:announcement.release.lines.3_89_0.h1..h3` overrides (Command guard /
+ * lighter install / new models) were still present after the changelog bullets
+ * were rewritten. Announcement.tsx resolves the locale override FIRST, so those
+ * stale strings WON over the freshly generated bullets and the popup rendered a
+ * hybrid list (three old bullets plus the new ones from position 4 onward).
+ *
+ * The contract enforced here: for every generated announcement line, every
+ * locale defines exactly `h1..hN` (N = the generated bullet count), each a
+ * non-empty string that keeps the canonical bullet's leading emoji and its
+ * issue references. A bullet-count change without matching locale edits — or a
+ * leftover `hN` past the new count — fails this spec.
+ *
+ * Procedure: docs/runbooks/announcement-bullets.md
+ */
+describe("What's New bullet override locale integrity", () => {
+	const generatedLines = Object.entries(Announcements)
+
+	const leadingEmoji = (value: string): string => /^[^\s]+/.exec(value)?.[0] ?? ""
+	const issueRefs = (value: string): string[] => value.match(/#\d+/g) ?? []
+
+	it("has at least one generated announcement line to translate", () => {
+		expect(generatedLines.length).toBeGreaterThan(0)
+	})
+
+	describe.each(generatedLines)("line %s", (lineBase, announcement) => {
+		const lineKey = lineBase.replace(/\./g, "_")
+		const expectedKeys = announcement.highlights.map((_, index) => `h${index + 1}`)
+
+		describe.each(locales)("%s", (locale) => {
+			const overrides = readChatLocale(locale).announcement?.release?.lines?.[lineKey] ?? {}
+
+			it("defines a non-empty hN override for every generated bullet", () => {
+				for (const key of expectedKeys) {
+					expect(typeof overrides[key]).toBe("string")
+					expect((overrides[key] ?? "").trim().length).toBeGreaterThan(0)
+				}
+			})
+
+			it("carries no stale hN override past the generated bullet count", () => {
+				expect(Object.keys(overrides).sort()).toEqual([...expectedKeys].sort())
+			})
+
+			it("keeps the canonical emoji and issue references of every bullet", () => {
+				announcement.highlights.forEach((english, index) => {
+					const override = overrides[`h${index + 1}`] ?? ""
+
+					expect(leadingEmoji(override)).toBe(leadingEmoji(english))
+					expect(issueRefs(override)).toEqual(issueRefs(english))
+				})
+			})
 		})
 	})
 })

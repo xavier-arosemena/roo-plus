@@ -376,9 +376,11 @@
 			"heading": "Có gì mới:",
 			"lines": {
 				"3_89_0": {
-					"h1": "🛡️ Trình bảo vệ lệnh được tích hợp sẵn — trình bảo vệ lệnh phá hoại được đóng gói cho 5 nền tảng, đã xác minh bằng hash và không tải xuống khi khởi động (#479)",
-					"h2": "📦 Cài đặt nhẹ hơn ~14 MB — 1.932 → 1.278 tệp đóng gói, bỏ source map, chọn lọc bộ giao diện Shiki (#13)",
-					"h3": "🚀 Mô hình mới — DeepSeek V4.1 Flash (opencode-go) và grok-build-0.1 (xAI)"
+					"h1": "🛡️ Đã xử lý các khuyến cáo phụ thuộc mới xuất hiện — nâng cấp axios, dompurify, mammoth, vite, domutils, es-toolkit, parse5 và unzipper, đồng thời chuyển sang zod 4 (kèm ghi đè cross-spawn và ws)",
+					"h2": "🔒 Tăng cường đọc tệp của chỉ mục mã — lõi Qdrant giờ chỉ đọc tệp thông thường tại đường dẫn trong workspace (mô-đun mới readIndexableFile) và đã được căn chỉnh lại với upstream/main",
+					"h3": "✨ Trang trợ giúp và dọn dẹp thương hiệu — mọi liên kết trợ giúp giờ mở một trang trợ giúp trong ứng dụng đã được commit, được bảo vệ bởi kiểm tra bản đồ liên kết; thương hiệu upstream được chuẩn hóa thành Roo+ trong cài đặt, ngôn ngữ và các chế độ tích hợp; các kênh bịa đặt Discord/Reddit/docs.roo.plus/support@zoocode.dev được thay bằng các kênh GitHub thật (#263)",
+					"h4": "🌐 Đợt bản địa hóa — các aria-label, tiêu đề và placeholder còn mã cứng đã được dịch, các khóa còn thiếu được bổ sung và sự lệch placeholder/thẻ được xử lý ở toàn bộ 18 ngôn ngữ",
+					"h5": "🎛️ Đổi tên cài đặt — các cài đặt tự động đóng đã lưu được đổi tên từ tên upstream sang Roo với một bước di chuyển idempotent để giữ lại các giá trị hiện có (kể cả false) (#454)"
 				}
 			},
 			"highlight1": "🎉 Cột mốc một đã hoàn thành — một bản phát hành ổn định, hơn 300 chế độ và lộ trình rõ ràng cho chặng đường phía trước. Chúng tôi vô cùng hào hứng với những gì sắp tới.",

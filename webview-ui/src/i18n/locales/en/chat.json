@@ -402,9 +402,11 @@
 			"heading": "What's New:",
 			"lines": {
 				"3_89_0": {
-					"h1": "🛡️ Command guard ships built-in — destructive-command guard bundled for 5 platforms, hash-verified, no startup download (#479)",
-					"h2": "📦 ~14 MB lighter install — 1,932 → 1,278 packaged files, source maps gone, curated Shiki themes (#13)",
-					"h3": "🚀 New models — DeepSeek V4.1 Flash (opencode-go), grok-build-0.1 (xAI)"
+					"h1": "🛡️ Newly-surfaced dependency advisories cleared — bumped axios, dompurify, mammoth, vite, domutils, es-toolkit, parse5 and unzipper, and migrated to zod 4 (with cross-spawn and ws overrides)",
+					"h2": "🔒 Hardened code-index file reads — the Qdrant core now reads only regular files at their workspace paths (new readIndexableFile module) and is realigned with upstream/main",
+					"h3": "✨ Help pages and brand cleanup — every help link now opens a committed in-app help page gated by a link-map check; leftover upstream branding is normalized to Roo+ across settings, locales and built-in modes; the fabricated Discord/Reddit/docs.roo.plus/support@zoocode.dev channels are replaced with the real GitHub channels (#263)",
+					"h4": "🌐 Localization pass — the remaining hardcoded aria-labels, titles and placeholders are translated, missing keys added, and placeholder/tag drift reconciled across all 18 locales",
+					"h5": "🎛️ Settings rename — the persisted auto-close settings are rebranded from the upstream name to Roo with an idempotent migration so existing values (including false) survive (#454)"
 				}
 			},
 			"highlight1": "🎉 Milestone one is a wrap — a stable release, 300+ modes, and a clear roadmap for the road ahead. We couldn't be more excited about what's next.",

@@ -1850,12 +1850,15 @@ describe("ClineProvider", () => {
 			expect(state.shouldShowAnnouncement).toBe(true)
 		})
 
-		test("latestAnnouncementHash pairs the content fingerprint with the marketing revision", () => {
+		test("latestAnnouncementHash pairs the content fingerprint with the marketing revision and the published version", () => {
 			const hash = provider.latestAnnouncementHash
 			expect(hash).toBeDefined()
 			// The marketing slot must be part of the trigger, so a reworded CTA
 			// re-arms the popup without a changelog edit.
 			expect(hash).toContain(MARKETING_REVISION)
+			// The published version must be part of the fingerprint, so every
+			// pre-release and stable publication re-arms the popup.
+			expect(hash).toContain(Package.version)
 		})
 
 		test("shouldShowAnnouncement re-arms when the content changed on the same line", async () => {
@@ -1870,16 +1873,22 @@ describe("ClineProvider", () => {
 			expect(state.shouldShowAnnouncement).toBe(true)
 		})
 
-		test("shouldShowAnnouncement stays quiet when a version bump carries identical content", async () => {
-			// Pre-release patches share the line identity AND the fingerprint, so a
-			// bump that does not touch the highlights must not nag.
+		test("shouldShowAnnouncement re-arms on a version bump even when the highlights are unchanged", async () => {
+			// Patches on the same line share the line identity and the highlights
+			// contentHash, so the VERSION segment of the fingerprint is what makes
+			// every pre-release and stable publication re-arm the popup.
 			await provider.resolveWebviewView(mockWebviewView)
+			const currentHash = provider.latestAnnouncementHash ?? ""
+			expect(currentHash).toContain(Package.version)
 			await provider.contextProxy.setValue("lastShownAnnouncementId", provider.latestAnnouncementId)
-			await provider.contextProxy.setValue("lastShownAnnouncementHash", provider.latestAnnouncementHash)
+			await provider.contextProxy.setValue(
+				"lastShownAnnouncementHash",
+				currentHash.replace(Package.version, "3.80.1"),
+			)
 
 			const state = await provider.getStateToPostToWebview()
 
-			expect(state.shouldShowAnnouncement).toBe(false)
+			expect(state.shouldShowAnnouncement).toBe(true)
 		})
 
 		test("shouldShowAnnouncement stays false when the version has no announcement content (noise mitigation)", async () => {

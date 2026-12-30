@@ -402,9 +402,11 @@
 			"heading": "新增功能：",
 			"lines": {
 				"3_89_0": {
-					"h1": "🛡️ 指令防護已內建 — 危險指令防護已為 5 個平台打包，經雜湊校驗，啟動時無需下載 (#479)",
-					"h2": "📦 安裝體積減少約 14 MB — 打包檔案從 1,932 個降至 1,278 個，移除 source map，精選 Shiki 主題 (#13)",
-					"h3": "🚀 新增模型 — DeepSeek V4.1 Flash（opencode-go）、grok-build-0.1（xAI）"
+					"h1": "🛡️ 已解決新發現的相依性安全通告 — 升級 axios、dompurify、mammoth、vite、domutils、es-toolkit、parse5 與 unzipper，並遷移至 zod 4（包含 cross-spawn 與 ws 覆寫）",
+					"h2": "🔒 強化程式碼索引的檔案讀取 — Qdrant 核心現在只讀取工作區路徑下的常規檔案（新增 readIndexableFile 模組），並與 upstream/main 重新對齊",
+					"h3": "✨ 說明頁面與品牌清理 — 所有說明連結現在都會開啟已提交的應用內說明頁面，並由連結對應檢查把關；設定、語言與內建模式中的 upstream 品牌已統一為 Roo+；偽造的 Discord/Reddit/docs.roo.plus/support@zoocode.dev 頻道已替換為真實的 GitHub 頻道 (#263)",
+					"h4": "🌐 在地化梳理 — 翻譯了殘留的硬編碼 aria-label、標題與佔位符，補齊缺失的鍵，並在全部 18 種語言中消除佔位符/標籤的偏差",
+					"h5": "🎛️ 設定更名 — 持久化的自動關閉設定由 upstream 名稱改名為 Roo，並帶有冪等遷移，確保現有值（包含 false）得以保留 (#454)"
 				}
 			},
 			"highlight1": "🎉 里程碑一圓滿收官——穩定版發布、300+ 模式，以及一條清晰的前進路線圖。我們對接下來的一切充滿期待。",

@@ -480,8 +480,7 @@ export class ClineProvider
 	 * minor (pre-release patches and the stable patch alike) resolves to it at
 	 * runtime via `getAnnouncementForVersion`. `latestAnnouncementId` therefore
 	 * uses the RESOLVED line base, not the raw patch version, so all builds on a
-	 * minor share one announcement identity and the popup arms at most once per
-	 * minor (decided cadence — not per-stable, not per-build).
+	 * minor share one announcement identity (the line they belong to).
 	 * `didShowAnnouncement` persists this value as `lastShownAnnouncementId`.
 	 */
 	public get latestAnnouncementId(): string {
@@ -489,24 +488,29 @@ export class ClineProvider
 		return `v${announcement ? announcement.version : Package.version}`
 	}
 	/**
-	 * CONTENT fingerprint for the "What's New" popup.
+	 * PUBLICATION fingerprint for the "What's New" popup.
 	 *
 	 * The identity above is line-keyed so a stable and its pre-releases are
 	 * recognisably the same release line. Identity alone would arm the popup
 	 * exactly once per minor, so a REVISED "What's New" (or a reworded marketing
 	 * slot) would never be seen again by users who dismissed the old copy.
 	 *
-	 * Pairing identity with this fingerprint gives the intended cadence: the
-	 * popup re-arms on ANY publish — stable or pre-release — as soon as the
-	 * highlights or the marketing copy actually change, and stays quiet on
-	 * version bumps that carry the same content (no repeat nagging).
+	 * The fingerprint therefore pairs the published `Package.version` with the
+	 * content fingerprint and the marketing revision. Because the version segment
+	 * changes on every publish, the popup re-arms on EVERY pre-release and EVERY
+	 * stable publication, and additionally whenever the highlights or the
+	 * marketing copy change within the same version. It stays quiet only for
+	 * re-renders of a publication the user already dismissed (do not drop the
+	 * version segment: a publish whose bullets were revised would never
+	 * re-notify; do not drop the identity check: a new minor line must arm even
+	 * with identical bullets).
 	 */
 	public get latestAnnouncementHash(): string | undefined {
 		const announcement = getAnnouncementForVersion(Package.version)
 		if (!announcement) {
 			return undefined
 		}
-		return `${announcement.contentHash}:${MARKETING_REVISION}`
+		return `${announcement.contentHash}:${MARKETING_REVISION}:${Package.version}`
 	}
 	public readonly providerSettingsManager: ProviderSettingsManager
 	public readonly customModesManager: CustomModesManager
@@ -2732,8 +2736,9 @@ export class ClineProvider
 			shouldShowAnnouncement:
 				// Noise mitigation: never arm without content for the current line.
 				hasAnnouncementForVersion(Package.version) &&
-				// Re-arm when the release line changed OR when its content did
-				// (edited highlights / bumped marketing revision) — on any publish.
+				// Re-arm on every publish: the release line changed OR the
+				// fingerprint changed (new version, edited highlights, bumped
+				// marketing revision).
 				(lastShownAnnouncementId !== this.latestAnnouncementId ||
 					lastShownAnnouncementHash !== this.latestAnnouncementHash),
 			allowedCommands: mergedAllowedCommands,

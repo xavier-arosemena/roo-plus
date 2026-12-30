@@ -49,6 +49,10 @@
  * Highlights are English-only (auto-derived from changeset summaries); the
  * webview falls back to the translated i18n `highlight1..3` keys when no data
  * exists for the current minor line.
+ *
+ * Regeneration procedure (amend the changelog -> regenerate -> present the
+ * bullets for APPROVAL -> translate all 18 locales -> validate):
+ * docs/runbooks/announcement-bullets.md
  */
 
 import { createHash } from "node:crypto"
