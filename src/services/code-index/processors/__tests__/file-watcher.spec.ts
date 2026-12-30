@@ -5,12 +5,14 @@ import * as vscode from "vscode"
 import { FileWatcher } from "../file-watcher"
 import { FilePreparation } from "../file-preparation"
 import { codeParser } from "../parser"
+import { readIndexableFile } from "../read-indexable-file"
 import type { BatchProcessingSummary, FileProcessingResult } from "../../interfaces"
 
 import { clearAllMocks } from "../../../../test-utils/reset"
 
 // Mock dependencies
 vi.mock("../../cache-manager")
+vi.mock("../read-indexable-file")
 vi.mock("../../../core/ignore/RooIgnoreController", () => ({
 	RooIgnoreController: vi.fn().mockImplementation(function () {
 		return {
@@ -108,6 +110,7 @@ describe("FileWatcher", () => {
 	beforeEach(() => {
 		// Reset all mocks
 		clearAllMocks()
+		vi.mocked(readIndexableFile).mockResolvedValue({ content: Buffer.from("test content") })
 		vi.useFakeTimers()
 
 		// Create mock event handlers
@@ -181,7 +184,7 @@ describe("FileWatcher", () => {
 		try {
 			const preparation = fileWatcher["filePreparation"]
 			expect(preparation).toBeInstanceOf(FilePreparation)
-			expect(preparation["dependencies"].fileSystem).toBe(vscode.workspace.fs)
+			expect(preparation["dependencies"].readFile).toBe(readIndexableFile)
 			expect(preparation["dependencies"].cacheManager).toBe(mockCacheManager)
 			expect(preparation["dependencies"].ignoreController).toBe(fileWatcher["ignoreController"])
 			const path = "/mock/workspace/src/file.ts"
@@ -190,8 +193,7 @@ describe("FileWatcher", () => {
 			expect(result).toBe(await prepare.mock.results[0].value)
 			expect(result.status).toBe("processed_for_batching")
 			expect(result.pointsToUpsert).toHaveLength(1)
-			expect(vscode.workspace.fs.stat).toHaveBeenCalledWith(vscode.Uri.file(path))
-			expect(vscode.workspace.fs.readFile).toHaveBeenCalledWith(vscode.Uri.file(path))
+			expect(readIndexableFile).toHaveBeenCalledWith("/mock/workspace", path)
 			const secondPath = "/mock/workspace/src/second.ts"
 			const secondResult = await fileWatcher.processFile(secondPath)
 			expect(prepare).toHaveBeenCalledTimes(2)
@@ -385,14 +387,13 @@ describe("FileWatcher", () => {
 			expect(mockEmbedder.createEmbeddings).toHaveBeenCalledTimes(6)
 		})
 
-		it.each(["stat", "read", "parse", "embed"] as const)(
+		it.each(["read", "parse", "embed"] as const)(
 			"does not count repeated single-file %s failures as service failures",
 			async (stage) => {
 				await fileWatcher.initialize()
 				for (let index = 0; index < 4; index++) {
 					const error = new Error(`${stage} failed`)
-					if (stage === "stat") vi.mocked(vscode.workspace.fs.stat).mockRejectedValueOnce(error)
-					if (stage === "read") vi.mocked(vscode.workspace.fs.readFile).mockRejectedValueOnce(error)
+					if (stage === "read") vi.mocked(readIndexableFile).mockRejectedValueOnce(error)
 					if (stage === "parse") vi.mocked(codeParser.parseFile).mockRejectedValueOnce(error)
 					if (stage === "embed") mockEmbedder.createEmbeddings.mockRejectedValueOnce(error)
 					const summary = await runBatch(`/mock/workspace/src/local-${index}.ts`)
@@ -409,15 +410,14 @@ describe("FileWatcher", () => {
 			},
 		)
 
-		it.each(["stat", "read", "parse"] as const)(
+		it.each(["read", "parse"] as const)(
 			"does not count two-file %s failures as embedding failures",
 			async (stage) => {
 				await fileWatcher.initialize()
 				const error = new Error(`${stage} failed`)
 				for (let index = 0; index < 4; index++) {
 					for (let file = 0; file < 2; file++) {
-						if (stage === "stat") vi.mocked(vscode.workspace.fs.stat).mockRejectedValueOnce(error)
-						if (stage === "read") vi.mocked(vscode.workspace.fs.readFile).mockRejectedValueOnce(error)
+						if (stage === "read") vi.mocked(readIndexableFile).mockRejectedValueOnce(error)
 						if (stage === "parse") vi.mocked(codeParser.parseFile).mockRejectedValueOnce(error)
 					}
 					const summary = await runBatch(`/mock/workspace/src/local-${index}.ts`, "create", 2)
@@ -567,9 +567,9 @@ describe("FileWatcher", () => {
 		it("does not open the breaker when only isolated files in a batch fail", async () => {
 			await fileWatcher.initialize()
 
-			const defaultReadFile = () => Buffer.from("test content")
-			vi.mocked(vscode.workspace.fs.readFile).mockImplementation(async (uri: vscode.Uri) => {
-				if (uri.fsPath.includes("bad")) {
+			const defaultReadFile = () => ({ content: Buffer.from("test content") })
+			vi.mocked(readIndexableFile).mockImplementation(async (_workspace: string, filePath: string) => {
+				if (filePath.includes("bad")) {
 					throw new Error("EACCES: unreadable file")
 				}
 				return defaultReadFile()
@@ -601,8 +601,8 @@ describe("FileWatcher", () => {
 				await batchPromise
 				expect(started).toHaveBeenCalledTimes(1)
 			} finally {
-				vi.mocked(vscode.workspace.fs.readFile).mockReset()
-				vi.mocked(vscode.workspace.fs.readFile).mockResolvedValue(defaultReadFile())
+				vi.mocked(readIndexableFile).mockReset()
+				vi.mocked(readIndexableFile).mockResolvedValue(defaultReadFile())
 			}
 		})
 	})
